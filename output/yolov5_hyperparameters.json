@@ -1,0 +1,1694 @@
+{
+  "version": "YOLOv5",
+  "total_parameters": 83,
+  "all_parameters": {
+    "lr0": {
+      "name": "lr0",
+      "default": 0.00258,
+      "type": "float",
+      "description": "",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "lrf": {
+      "name": "lrf",
+      "default": 0.17,
+      "type": "float",
+      "description": "",
+      "min": 0.0,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "momentum": {
+      "name": "momentum",
+      "default": 0.779,
+      "type": "float",
+      "description": "",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "weight_decay": {
+      "name": "weight_decay",
+      "default": 0.00058,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "warmup_epochs": {
+      "name": "warmup_epochs",
+      "default": 1.33,
+      "type": "float",
+      "description": "",
+      "min": 0,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "warmup_momentum": {
+      "name": "warmup_momentum",
+      "default": 0.86,
+      "type": "float",
+      "description": "",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "warmup_bias_lr": {
+      "name": "warmup_bias_lr",
+      "default": 0.0711,
+      "type": "float",
+      "description": "",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "box": {
+      "name": "box",
+      "default": 0.0539,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "cls": {
+      "name": "cls",
+      "default": 0.299,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "cls_pw": {
+      "name": "cls_pw",
+      "default": 0.825,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "obj": {
+      "name": "obj",
+      "default": 0.632,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "obj_pw": {
+      "name": "obj_pw",
+      "default": 1.0,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "iou_t": {
+      "name": "iou_t",
+      "default": 0.2,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "anchor_t": {
+      "name": "anchor_t",
+      "default": 3.44,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "fl_gamma": {
+      "name": "fl_gamma",
+      "default": 0.0,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "hsv_h": {
+      "name": "hsv_h",
+      "default": 0.0188,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "hsv_s": {
+      "name": "hsv_s",
+      "default": 0.704,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "hsv_v": {
+      "name": "hsv_v",
+      "default": 0.36,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "degrees": {
+      "name": "degrees",
+      "default": 0.0,
+      "type": "float",
+      "description": "",
+      "min": -180.0,
+      "max": 180.0,
+      "choices": null,
+      "required": false
+    },
+    "translate": {
+      "name": "translate",
+      "default": 0.0902,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "scale": {
+      "name": "scale",
+      "default": 0.491,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "shear": {
+      "name": "shear",
+      "default": 0.0,
+      "type": "float",
+      "description": "",
+      "min": -180.0,
+      "max": 180.0,
+      "choices": null,
+      "required": false
+    },
+    "perspective": {
+      "name": "perspective",
+      "default": 0.0,
+      "type": "float",
+      "description": "",
+      "min": 0.0,
+      "max": 0.001,
+      "choices": null,
+      "required": false
+    },
+    "flipud": {
+      "name": "flipud",
+      "default": 0.0,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "fliplr": {
+      "name": "fliplr",
+      "default": 0.5,
+      "type": "float",
+      "description": "",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "mosaic": {
+      "name": "mosaic",
+      "default": 1.0,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "mixup": {
+      "name": "mixup",
+      "default": 0.0,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "copy_paste": {
+      "name": "copy_paste",
+      "default": 0.0,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "anchors": {
+      "name": "anchors",
+      "default": 3.2,
+      "type": "float",
+      "description": "",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "weights": {
+      "name": "weights",
+      "default": "ROOT / \"yolov5s.pt\"",
+      "type": "string",
+      "choices": null,
+      "description": "initial weights path",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "cfg": {
+      "name": "cfg",
+      "default": "",
+      "type": "string",
+      "choices": null,
+      "description": "model.yaml path",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "data": {
+      "name": "data",
+      "default": "ROOT / \"data/coco128.yaml\"",
+      "type": "string",
+      "choices": null,
+      "description": "dataset.yaml path",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "hyp": {
+      "name": "hyp",
+      "default": "ROOT / \"data/hyps/hyp.scratch-low.yaml\"",
+      "type": "string",
+      "choices": null,
+      "description": "hyperparameters path",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "epochs": {
+      "name": "epochs",
+      "default": 100,
+      "type": "int",
+      "choices": null,
+      "description": "total training epochs",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "batch_size": {
+      "name": "batch_size",
+      "default": 16,
+      "type": "int",
+      "choices": null,
+      "description": "total batch size for all GPUs, -1 for autobatch",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "imgsz": {
+      "name": "imgsz",
+      "default": 640,
+      "type": "int",
+      "choices": null,
+      "description": "",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "rect": {
+      "name": "rect",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "rectangular training",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "resume": {
+      "name": "resume",
+      "default": false,
+      "type": "string",
+      "choices": null,
+      "description": "resume most recent training",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "nosave": {
+      "name": "nosave",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "only save final checkpoint",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "noval": {
+      "name": "noval",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "only validate final epoch",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "noautoanchor": {
+      "name": "noautoanchor",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "disable AutoAnchor",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "noplots": {
+      "name": "noplots",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "save no plot files",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "evolve": {
+      "name": "evolve",
+      "default": null,
+      "type": "int",
+      "choices": null,
+      "description": "evolve hyperparameters for x generations",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "evolve_population": {
+      "name": "evolve_population",
+      "default": "ROOT / \"data/hyps\"",
+      "type": "string",
+      "choices": null,
+      "description": "location for loading population",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "resume_evolve": {
+      "name": "resume_evolve",
+      "default": null,
+      "type": "string",
+      "choices": null,
+      "description": "resume evolve from last generation",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "bucket": {
+      "name": "bucket",
+      "default": "",
+      "type": "string",
+      "choices": null,
+      "description": "gsutil bucket",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "cache": {
+      "name": "cache",
+      "default": null,
+      "type": "string",
+      "choices": null,
+      "description": "image --cache ram/disk",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "image_weights": {
+      "name": "image_weights",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "use weighted image selection for training",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "device": {
+      "name": "device",
+      "default": "",
+      "type": "string",
+      "choices": null,
+      "description": "cuda device, i.e. 0 or 0,1,2,3 or cpu",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "multi_scale": {
+      "name": "multi_scale",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "vary img-size +/- 50%%",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "single_cls": {
+      "name": "single_cls",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "train multi-class data as single-class",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "optimizer": {
+      "name": "optimizer",
+      "default": "SGD",
+      "type": "choice",
+      "choices": [
+        "SGD",
+        "Adam",
+        "AdamW"
+      ],
+      "description": "optimizer",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "sync_bn": {
+      "name": "sync_bn",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "use SyncBatchNorm, only available in DDP mode",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "workers": {
+      "name": "workers",
+      "default": 8,
+      "type": "int",
+      "choices": null,
+      "description": "",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "project": {
+      "name": "project",
+      "default": "ROOT / \"runs/train\"",
+      "type": "string",
+      "choices": null,
+      "description": "save to project/name",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "name": {
+      "name": "name",
+      "default": "exp",
+      "type": "string",
+      "choices": null,
+      "description": "save to project/name",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "exist_ok": {
+      "name": "exist_ok",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "existing project/name ok, do not increment",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "quad": {
+      "name": "quad",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "quad dataloader",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "cos_lr": {
+      "name": "cos_lr",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "cosine LR scheduler",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "label_smoothing": {
+      "name": "label_smoothing",
+      "default": 0.0,
+      "type": "float",
+      "choices": null,
+      "description": "Label smoothing epsilon",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "patience": {
+      "name": "patience",
+      "default": 100,
+      "type": "int",
+      "choices": null,
+      "description": "",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "freeze": {
+      "name": "freeze",
+      "default": "[0]",
+      "type": "int",
+      "choices": null,
+      "description": "Freeze layers: backbone=10, first3=0 1 2",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "save_period": {
+      "name": "save_period",
+      "default": -1,
+      "type": "int",
+      "choices": null,
+      "description": "",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "seed": {
+      "name": "seed",
+      "default": 0,
+      "type": "int",
+      "choices": null,
+      "description": "Global training seed",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "local_rank": {
+      "name": "local_rank",
+      "default": -1,
+      "type": "int",
+      "choices": null,
+      "description": "Automatic DDP Multi-GPU argument, do not modify",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "entity": {
+      "name": "entity",
+      "default": null,
+      "type": "string",
+      "choices": null,
+      "description": "Entity",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "upload_dataset": {
+      "name": "upload_dataset",
+      "default": false,
+      "type": "string",
+      "choices": null,
+      "description": "Upload data, ",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "bbox_interval": {
+      "name": "bbox_interval",
+      "default": -1,
+      "type": "int",
+      "choices": null,
+      "description": "Set bounding-box image logging interval",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "artifact_alias": {
+      "name": "artifact_alias",
+      "default": "latest",
+      "type": "string",
+      "choices": null,
+      "description": "Version of dataset artifact to use",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "ndjson_console": {
+      "name": "ndjson_console",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "Log ndjson to console",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "ndjson_file": {
+      "name": "ndjson_file",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "Log ndjson to file",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "conf_thres": {
+      "name": "conf_thres",
+      "default": 0.001,
+      "type": "float",
+      "choices": null,
+      "description": "confidence threshold",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "iou_thres": {
+      "name": "iou_thres",
+      "default": 0.6,
+      "type": "float",
+      "choices": null,
+      "description": "NMS IoU threshold",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "max_det": {
+      "name": "max_det",
+      "default": 300,
+      "type": "int",
+      "choices": null,
+      "description": "maximum detections per image",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "task": {
+      "name": "task",
+      "default": "val",
+      "type": "string",
+      "choices": null,
+      "description": "train, val, test, speed or study",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "augment": {
+      "name": "augment",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "augmented inference",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "verbose": {
+      "name": "verbose",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "report mAP by class",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "save_txt": {
+      "name": "save_txt",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "save results to *.txt",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "save_hybrid": {
+      "name": "save_hybrid",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "save label+prediction hybrid results to *.txt",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "save_conf": {
+      "name": "save_conf",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "save confidences in --save-txt labels",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "save_json": {
+      "name": "save_json",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "save a COCO-JSON results file",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "half": {
+      "name": "half",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "use FP16 half-precision inference",
+      "min": null,
+      "max": null,
+      "required": false
+    },
+    "dnn": {
+      "name": "dnn",
+      "default": false,
+      "type": "bool",
+      "choices": null,
+      "description": "use OpenCV DNN for ONNX inference",
+      "min": null,
+      "max": null,
+      "required": false
+    }
+  },
+  "categories": {
+    "training": {
+      "warmup_epochs": {
+        "name": "warmup_epochs",
+        "default": 1.33,
+        "type": "float",
+        "description": "",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "data": {
+        "name": "data",
+        "default": "ROOT / \"data/coco128.yaml\"",
+        "type": "string",
+        "choices": null,
+        "description": "dataset.yaml path",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "epochs": {
+        "name": "epochs",
+        "default": 100,
+        "type": "int",
+        "choices": null,
+        "description": "total training epochs",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "batch_size": {
+        "name": "batch_size",
+        "default": 16,
+        "type": "int",
+        "choices": null,
+        "description": "total batch size for all GPUs, -1 for autobatch",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "imgsz": {
+        "name": "imgsz",
+        "default": 640,
+        "type": "int",
+        "choices": null,
+        "description": "",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "rect": {
+        "name": "rect",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "rectangular training",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "resume": {
+        "name": "resume",
+        "default": false,
+        "type": "string",
+        "choices": null,
+        "description": "resume most recent training",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "resume_evolve": {
+        "name": "resume_evolve",
+        "default": null,
+        "type": "string",
+        "choices": null,
+        "description": "resume evolve from last generation",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "multi_scale": {
+        "name": "multi_scale",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "vary img-size +/- 50%%",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "single_cls": {
+        "name": "single_cls",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "train multi-class data as single-class",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "cos_lr": {
+        "name": "cos_lr",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "cosine LR scheduler",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "patience": {
+        "name": "patience",
+        "default": 100,
+        "type": "int",
+        "choices": null,
+        "description": "",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "freeze": {
+        "name": "freeze",
+        "default": "[0]",
+        "type": "int",
+        "choices": null,
+        "description": "Freeze layers: backbone=10, first3=0 1 2",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "save_period": {
+        "name": "save_period",
+        "default": -1,
+        "type": "int",
+        "choices": null,
+        "description": "",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "seed": {
+        "name": "seed",
+        "default": 0,
+        "type": "int",
+        "choices": null,
+        "description": "Global training seed",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "task": {
+        "name": "task",
+        "default": "val",
+        "type": "string",
+        "choices": null,
+        "description": "train, val, test, speed or study",
+        "min": null,
+        "max": null,
+        "required": false
+      }
+    },
+    "optimizer": {
+      "lr0": {
+        "name": "lr0",
+        "default": 0.00258,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "lrf": {
+        "name": "lrf",
+        "default": 0.17,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "momentum": {
+        "name": "momentum",
+        "default": 0.779,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "weight_decay": {
+        "name": "weight_decay",
+        "default": 0.00058,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "warmup_momentum": {
+        "name": "warmup_momentum",
+        "default": 0.86,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "warmup_bias_lr": {
+        "name": "warmup_bias_lr",
+        "default": 0.0711,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "fliplr": {
+        "name": "fliplr",
+        "default": 0.5,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "optimizer": {
+        "name": "optimizer",
+        "default": "SGD",
+        "type": "choice",
+        "choices": [
+          "SGD",
+          "Adam",
+          "AdamW"
+        ],
+        "description": "optimizer",
+        "min": null,
+        "max": null,
+        "required": false
+      }
+    },
+    "model_architecture": {
+      "weights": {
+        "name": "weights",
+        "default": "ROOT / \"yolov5s.pt\"",
+        "type": "string",
+        "choices": null,
+        "description": "initial weights path",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "cfg": {
+        "name": "cfg",
+        "default": "",
+        "type": "string",
+        "choices": null,
+        "description": "model.yaml path",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "image_weights": {
+        "name": "image_weights",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "use weighted image selection for training",
+        "min": null,
+        "max": null,
+        "required": false
+      }
+    },
+    "data_augmentation": {
+      "hsv_h": {
+        "name": "hsv_h",
+        "default": 0.0188,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "hsv_s": {
+        "name": "hsv_s",
+        "default": 0.704,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "hsv_v": {
+        "name": "hsv_v",
+        "default": 0.36,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "degrees": {
+        "name": "degrees",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": -180.0,
+        "max": 180.0,
+        "choices": null,
+        "required": false
+      },
+      "translate": {
+        "name": "translate",
+        "default": 0.0902,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "scale": {
+        "name": "scale",
+        "default": 0.491,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "shear": {
+        "name": "shear",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": -180.0,
+        "max": 180.0,
+        "choices": null,
+        "required": false
+      },
+      "perspective": {
+        "name": "perspective",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 0.001,
+        "choices": null,
+        "required": false
+      },
+      "flipud": {
+        "name": "flipud",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "mosaic": {
+        "name": "mosaic",
+        "default": 1.0,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "mixup": {
+        "name": "mixup",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "copy_paste": {
+        "name": "copy_paste",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "augment": {
+        "name": "augment",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "augmented inference",
+        "min": null,
+        "max": null,
+        "required": false
+      }
+    },
+    "loss_functions": {
+      "box": {
+        "name": "box",
+        "default": 0.0539,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "cls": {
+        "name": "cls",
+        "default": 0.299,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "cls_pw": {
+        "name": "cls_pw",
+        "default": 0.825,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "obj": {
+        "name": "obj",
+        "default": 0.632,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "obj_pw": {
+        "name": "obj_pw",
+        "default": 1.0,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "iou_t": {
+        "name": "iou_t",
+        "default": 0.2,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "anchor_t": {
+        "name": "anchor_t",
+        "default": 3.44,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "anchors": {
+        "name": "anchors",
+        "default": 3.2,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "noautoanchor": {
+        "name": "noautoanchor",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "disable AutoAnchor",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "label_smoothing": {
+        "name": "label_smoothing",
+        "default": 0.0,
+        "type": "float",
+        "choices": null,
+        "description": "Label smoothing epsilon",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "bbox_interval": {
+        "name": "bbox_interval",
+        "default": -1,
+        "type": "int",
+        "choices": null,
+        "description": "Set bounding-box image logging interval",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "iou_thres": {
+        "name": "iou_thres",
+        "default": 0.6,
+        "type": "float",
+        "choices": null,
+        "description": "NMS IoU threshold",
+        "min": null,
+        "max": null,
+        "required": false
+      }
+    },
+    "validation": {
+      "noval": {
+        "name": "noval",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "only validate final epoch",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "noplots": {
+        "name": "noplots",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "save no plot files",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "conf_thres": {
+        "name": "conf_thres",
+        "default": 0.001,
+        "type": "float",
+        "choices": null,
+        "description": "confidence threshold",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "max_det": {
+        "name": "max_det",
+        "default": 300,
+        "type": "int",
+        "choices": null,
+        "description": "maximum detections per image",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "save_hybrid": {
+        "name": "save_hybrid",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "save label+prediction hybrid results to *.txt",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "save_conf": {
+        "name": "save_conf",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "save confidences in --save-txt labels",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "save_json": {
+        "name": "save_json",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "save a COCO-JSON results file",
+        "min": null,
+        "max": null,
+        "required": false
+      }
+    },
+    "logging": {
+      "project": {
+        "name": "project",
+        "default": "ROOT / \"runs/train\"",
+        "type": "string",
+        "choices": null,
+        "description": "save to project/name",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "name": {
+        "name": "name",
+        "default": "exp",
+        "type": "string",
+        "choices": null,
+        "description": "save to project/name",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "exist_ok": {
+        "name": "exist_ok",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "existing project/name ok, do not increment",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "entity": {
+        "name": "entity",
+        "default": null,
+        "type": "string",
+        "choices": null,
+        "description": "Entity",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "upload_dataset": {
+        "name": "upload_dataset",
+        "default": false,
+        "type": "string",
+        "choices": null,
+        "description": "Upload data, ",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "artifact_alias": {
+        "name": "artifact_alias",
+        "default": "latest",
+        "type": "string",
+        "choices": null,
+        "description": "Version of dataset artifact to use",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "ndjson_console": {
+        "name": "ndjson_console",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "Log ndjson to console",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "ndjson_file": {
+        "name": "ndjson_file",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "Log ndjson to file",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "verbose": {
+        "name": "verbose",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "report mAP by class",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "save_txt": {
+        "name": "save_txt",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "save results to *.txt",
+        "min": null,
+        "max": null,
+        "required": false
+      }
+    },
+    "system": {
+      "cache": {
+        "name": "cache",
+        "default": null,
+        "type": "string",
+        "choices": null,
+        "description": "image --cache ram/disk",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "device": {
+        "name": "device",
+        "default": "",
+        "type": "string",
+        "choices": null,
+        "description": "cuda device, i.e. 0 or 0,1,2,3 or cpu",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "workers": {
+        "name": "workers",
+        "default": 8,
+        "type": "int",
+        "choices": null,
+        "description": "",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "local_rank": {
+        "name": "local_rank",
+        "default": -1,
+        "type": "int",
+        "choices": null,
+        "description": "Automatic DDP Multi-GPU argument, do not modify",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "half": {
+        "name": "half",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "use FP16 half-precision inference",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "dnn": {
+        "name": "dnn",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "use OpenCV DNN for ONNX inference",
+        "min": null,
+        "max": null,
+        "required": false
+      }
+    },
+    "other": {
+      "fl_gamma": {
+        "name": "fl_gamma",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "hyp": {
+        "name": "hyp",
+        "default": "ROOT / \"data/hyps/hyp.scratch-low.yaml\"",
+        "type": "string",
+        "choices": null,
+        "description": "hyperparameters path",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "nosave": {
+        "name": "nosave",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "only save final checkpoint",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "evolve": {
+        "name": "evolve",
+        "default": null,
+        "type": "int",
+        "choices": null,
+        "description": "evolve hyperparameters for x generations",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "evolve_population": {
+        "name": "evolve_population",
+        "default": "ROOT / \"data/hyps\"",
+        "type": "string",
+        "choices": null,
+        "description": "location for loading population",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "bucket": {
+        "name": "bucket",
+        "default": "",
+        "type": "string",
+        "choices": null,
+        "description": "gsutil bucket",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "sync_bn": {
+        "name": "sync_bn",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "use SyncBatchNorm, only available in DDP mode",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "quad": {
+        "name": "quad",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "quad dataloader",
+        "min": null,
+        "max": null,
+        "required": false
+      }
+    }
+  }
+}

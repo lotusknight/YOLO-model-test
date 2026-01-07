@@ -1,0 +1,3467 @@
+{
+  "summary": {
+    "total_params_v5": 83,
+    "total_params_v8": 105,
+    "total_params_v10": 106,
+    "common_across_all": 51,
+    "unique_to_v5": 30,
+    "unique_to_v8": 3,
+    "unique_to_v10": 2
+  },
+  "common_parameters": {
+    "augment": {
+      "yolov5": {
+        "name": "augment",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "augmented inference",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "augment",
+        "default": false,
+        "type": "bool",
+        "description": "apply test-time augmentation during prediction",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "augment",
+        "default": false,
+        "type": "bool",
+        "description": "apply image augmentation to prediction sources",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "box": {
+      "yolov5": {
+        "name": "box",
+        "default": 0.0539,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "box",
+        "default": 7.5,
+        "type": "float",
+        "description": "box loss gain",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "box",
+        "default": 7.5,
+        "type": "float",
+        "description": "box loss gain",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "cache": {
+      "yolov5": {
+        "name": "cache",
+        "default": null,
+        "type": "string",
+        "choices": null,
+        "description": "image --cache ram/disk",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "cache",
+        "default": false,
+        "type": "string",
+        "description": "cache images in RAM (True/'ram') or on 'disk' to speed dataloading; False disables",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "cache",
+        "default": false,
+        "type": "bool",
+        "description": "True/ram, disk or False. Use cache for data loading",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "cfg": {
+      "yolov5": {
+        "name": "cfg",
+        "default": "",
+        "type": "string",
+        "choices": null,
+        "description": "model.yaml path",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "cfg",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) path to a config.yaml that overrides defaults",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "cfg",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) for overriding defaults.yaml",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "cls": {
+      "yolov5": {
+        "name": "cls",
+        "default": 0.299,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "cls",
+        "default": 0.5,
+        "type": "float",
+        "description": "classification loss gain",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "cls",
+        "default": 0.5,
+        "type": "float",
+        "description": "cls loss gain (scale with pixels)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "copy_paste": {
+      "yolov5": {
+        "name": "copy_paste",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "copy_paste",
+        "default": 0.0,
+        "type": "float",
+        "description": "segmentation copy-paste probability",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "copy_paste",
+        "default": 0.0,
+        "type": "float",
+        "description": "segment copy-paste",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "cos_lr": {
+      "yolov5": {
+        "name": "cos_lr",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "cosine LR scheduler",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "cos_lr",
+        "default": false,
+        "type": "bool",
+        "description": "cosine learning rate scheduler",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "cos_lr",
+        "default": false,
+        "type": "bool",
+        "description": "use cosine learning rate scheduler",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      }
+    },
+    "data": {
+      "yolov5": {
+        "name": "data",
+        "default": "ROOT / \"data/coco128.yaml\"",
+        "type": "string",
+        "choices": null,
+        "description": "dataset.yaml path",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "data",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) path to data file, i.e. coco8.yaml",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "data",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) path to data file, i.e. coco128.yaml",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "degrees": {
+      "yolov5": {
+        "name": "degrees",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": -180.0,
+        "max": 180.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "degrees",
+        "default": 0.0,
+        "type": "float",
+        "description": "rotation degrees (+/-)",
+        "min": -180.0,
+        "max": 180.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "degrees",
+        "default": 0.0,
+        "type": "float",
+        "description": "image rotation (+/- deg)",
+        "min": -180.0,
+        "max": 180.0,
+        "choices": null,
+        "required": false
+      }
+    },
+    "device": {
+      "yolov5": {
+        "name": "device",
+        "default": "",
+        "type": "string",
+        "choices": null,
+        "description": "cuda device, i.e. 0 or 0,1,2,3 or cpu",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "device",
+        "default": null,
+        "type": "int",
+        "description": "device: 0 or [0,1,2,3] for CUDA, 'cpu'/'mps', or -1/[-1,-1] to auto-select idle GPUs",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "device",
+        "default": null,
+        "type": "choice",
+        "description": "(int | str | list, optional) device to run on, i.e. cuda device=0 or device=0,1,2,3 or device=cpu",
+        "min": null,
+        "max": null,
+        "choices": [
+          "cuda device=0 or device=0",
+          "1",
+          "2",
+          "3 or device=cpu"
+        ],
+        "required": false
+      }
+    },
+    "dnn": {
+      "yolov5": {
+        "name": "dnn",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "use OpenCV DNN for ONNX inference",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "dnn",
+        "default": false,
+        "type": "bool",
+        "description": "use OpenCV DNN for ONNX inference",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "dnn",
+        "default": false,
+        "type": "bool",
+        "description": "use OpenCV DNN for ONNX inference",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "epochs": {
+      "yolov5": {
+        "name": "epochs",
+        "default": 100,
+        "type": "int",
+        "choices": null,
+        "description": "total training epochs",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "epochs",
+        "default": 100,
+        "type": "int",
+        "description": "number of epochs to train for",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "epochs",
+        "default": 100,
+        "type": "int",
+        "description": "number of epochs to train for",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "exist_ok": {
+      "yolov5": {
+        "name": "exist_ok",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "existing project/name ok, do not increment",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "exist_ok",
+        "default": false,
+        "type": "bool",
+        "description": "overwrite existing 'project/name' if True",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "exist_ok",
+        "default": false,
+        "type": "bool",
+        "description": "whether to overwrite existing experiment",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "fliplr": {
+      "yolov5": {
+        "name": "fliplr",
+        "default": 0.5,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "fliplr",
+        "default": 0.5,
+        "type": "float",
+        "description": "horizontal flip probability",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "fliplr",
+        "default": 0.5,
+        "type": "float",
+        "description": "image flip left-right",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      }
+    },
+    "flipud": {
+      "yolov5": {
+        "name": "flipud",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "flipud",
+        "default": 0.0,
+        "type": "float",
+        "description": "vertical flip probability",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "flipud",
+        "default": 0.0,
+        "type": "float",
+        "description": "image flip up-down",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "freeze": {
+      "yolov5": {
+        "name": "freeze",
+        "default": "[0]",
+        "type": "int",
+        "choices": null,
+        "description": "Freeze layers: backbone=10, first3=0 1 2",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "freeze",
+        "default": null,
+        "type": "int",
+        "description": "(int | list, optional) freeze first N layers  or specific layer indices",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "freeze",
+        "default": "None",
+        "type": "string",
+        "description": "(int | list, optional) freeze first n layers, or freeze list of layer indices during training",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "half": {
+      "yolov5": {
+        "name": "half",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "use FP16 half-precision inference",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "half",
+        "default": false,
+        "type": "bool",
+        "description": "use half precision  if supported",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "half",
+        "default": false,
+        "type": "bool",
+        "description": "use half precision",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "hsv_h": {
+      "yolov5": {
+        "name": "hsv_h",
+        "default": 0.0188,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "hsv_h",
+        "default": 0.015,
+        "type": "float",
+        "description": "HSV hue augmentation fraction",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "hsv_h",
+        "default": 0.015,
+        "type": "float",
+        "description": "image HSV-Hue augmentation",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "hsv_s": {
+      "yolov5": {
+        "name": "hsv_s",
+        "default": 0.704,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "hsv_s",
+        "default": 0.7,
+        "type": "float",
+        "description": "HSV saturation augmentation fraction",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "hsv_s",
+        "default": 0.7,
+        "type": "float",
+        "description": "image HSV-Saturation augmentation",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "hsv_v": {
+      "yolov5": {
+        "name": "hsv_v",
+        "default": 0.36,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "hsv_v",
+        "default": 0.4,
+        "type": "float",
+        "description": "HSV value  augmentation fraction",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "hsv_v",
+        "default": 0.4,
+        "type": "float",
+        "description": "image HSV-Value augmentation",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "imgsz": {
+      "yolov5": {
+        "name": "imgsz",
+        "default": 640,
+        "type": "int",
+        "choices": null,
+        "description": "",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "imgsz",
+        "default": 640,
+        "type": "int",
+        "description": "train/val use int ; predict/export may use [h,w]",
+        "min": 32,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "imgsz",
+        "default": 640,
+        "type": "int",
+        "description": "input images size as int for train and val modes, or list[w,h] for predict and export modes",
+        "min": 32,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "lr0": {
+      "yolov5": {
+        "name": "lr0",
+        "default": 0.00258,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "lr0",
+        "default": 0.01,
+        "type": "float",
+        "description": "initial learning rate (SGD=1e-2, Adam/AdamW=1e-3)",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "lr0",
+        "default": 0.01,
+        "type": "choice",
+        "description": "initial learning rate (i.e. SGD=1E-2, Adam=1E-3)",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": [
+          "SGD=1E-2",
+          "Adam=1E-3)"
+        ],
+        "required": false
+      }
+    },
+    "lrf": {
+      "yolov5": {
+        "name": "lrf",
+        "default": 0.17,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "lrf",
+        "default": 0.01,
+        "type": "float",
+        "description": "final LR fraction; final LR = lr0 * lrf",
+        "min": 0.0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "lrf",
+        "default": 0.01,
+        "type": "float",
+        "description": "final learning rate (lr0 * lrf)",
+        "min": 0.0,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "max_det": {
+      "yolov5": {
+        "name": "max_det",
+        "default": 300,
+        "type": "int",
+        "choices": null,
+        "description": "maximum detections per image",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "max_det",
+        "default": 300,
+        "type": "int",
+        "description": "maximum number of detections per image",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "max_det",
+        "default": 300,
+        "type": "int",
+        "description": "maximum number of detections per image",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "mixup": {
+      "yolov5": {
+        "name": "mixup",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "mixup",
+        "default": 0.0,
+        "type": "float",
+        "description": "MixUp augmentation probability",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "mixup",
+        "default": 0.0,
+        "type": "float",
+        "description": "image mixup",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "momentum": {
+      "yolov5": {
+        "name": "momentum",
+        "default": 0.779,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "momentum",
+        "default": 0.937,
+        "type": "float",
+        "description": "SGD momentum or Adam beta1",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "momentum",
+        "default": 0.937,
+        "type": "float",
+        "description": "SGD momentum/Adam beta1",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      }
+    },
+    "mosaic": {
+      "yolov5": {
+        "name": "mosaic",
+        "default": 1.0,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "mosaic",
+        "default": 1.0,
+        "type": "float",
+        "description": "mosaic augmentation probability",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "mosaic",
+        "default": 1.0,
+        "type": "float",
+        "description": "image mosaic",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "multi_scale": {
+      "yolov5": {
+        "name": "multi_scale",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "vary img-size +/- 50%%",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "multi_scale",
+        "default": false,
+        "type": "bool",
+        "description": "multiscale training by varying image size",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "multi_scale",
+        "default": false,
+        "type": "bool",
+        "description": "Whether to use multiscale during training",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "name": {
+      "yolov5": {
+        "name": "name",
+        "default": "exp",
+        "type": "string",
+        "choices": null,
+        "description": "save to project/name",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "name",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) experiment name; results in 'project/name'",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "name",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) experiment name, results saved to 'project/name' directory",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "optimizer": {
+      "yolov5": {
+        "name": "optimizer",
+        "default": "SGD",
+        "type": "choice",
+        "choices": [
+          "SGD",
+          "Adam",
+          "AdamW"
+        ],
+        "description": "optimizer",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "optimizer",
+        "default": "auto",
+        "type": "choice",
+        "description": "optimizer: SGD, Adam, Adamax, AdamW, NAdam, RAdam, RMSProp, or auto",
+        "min": null,
+        "max": null,
+        "choices": [
+          "SGD",
+          "Adam",
+          "Adamax",
+          "AdamW",
+          "NAdam",
+          "RAdam",
+          "RMSProp",
+          "auto"
+        ],
+        "required": false
+      },
+      "yolov10": {
+        "name": "optimizer",
+        "default": "auto",
+        "type": "choice",
+        "description": "optimizer to use, choices=[SGD, Adam, Adamax, AdamW, NAdam, RAdam, RMSProp, auto]",
+        "min": null,
+        "max": null,
+        "choices": [
+          "SGD",
+          "Adam",
+          "Adamax",
+          "AdamW",
+          "NAdam",
+          "RAdam",
+          "RMSProp",
+          "auto"
+        ],
+        "required": false
+      }
+    },
+    "patience": {
+      "yolov5": {
+        "name": "patience",
+        "default": 100,
+        "type": "int",
+        "choices": null,
+        "description": "",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "patience",
+        "default": 100,
+        "type": "int",
+        "description": "early stop after N epochs without val improvement",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "patience",
+        "default": 100,
+        "type": "int",
+        "description": "epochs to wait for no observable improvement for early stopping of training",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "perspective": {
+      "yolov5": {
+        "name": "perspective",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 0.001,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "perspective",
+        "default": 0.0,
+        "type": "float",
+        "description": "perspective fraction (0\u20130.001 typical)",
+        "min": 0.0,
+        "max": 0.001,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "perspective",
+        "default": 0.0,
+        "type": "float",
+        "description": "image perspective (+/- fraction), range 0-0.001",
+        "min": 0.0,
+        "max": 0.001,
+        "choices": null,
+        "required": false
+      }
+    },
+    "project": {
+      "yolov5": {
+        "name": "project",
+        "default": "ROOT / \"runs/train\"",
+        "type": "string",
+        "choices": null,
+        "description": "save to project/name",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "project",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) project name for results root",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "project",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) project name",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "rect": {
+      "yolov5": {
+        "name": "rect",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "rectangular training",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "rect",
+        "default": false,
+        "type": "bool",
+        "description": "rectangular batches for train; rectangular batching for val when mode='val'",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "rect",
+        "default": false,
+        "type": "bool",
+        "description": "rectangular training if mode='train' or rectangular validation if mode='val'",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "resume": {
+      "yolov5": {
+        "name": "resume",
+        "default": false,
+        "type": "string",
+        "choices": null,
+        "description": "resume most recent training",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "resume",
+        "default": false,
+        "type": "bool",
+        "description": "resume training from last checkpoint in the run dir",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "resume",
+        "default": false,
+        "type": "bool",
+        "description": "resume training from last checkpoint",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "save_conf": {
+      "yolov5": {
+        "name": "save_conf",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "save confidences in --save-txt labels",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "save_conf",
+        "default": false,
+        "type": "bool",
+        "description": "save confidence scores with results",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "save_conf",
+        "default": false,
+        "type": "bool",
+        "description": "save results with confidence scores",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "save_json": {
+      "yolov5": {
+        "name": "save_json",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "save a COCO-JSON results file",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "save_json",
+        "default": false,
+        "type": "bool",
+        "description": "save results to COCO JSON for external evaluation",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "save_json",
+        "default": false,
+        "type": "bool",
+        "description": "save results to JSON file",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "save_period": {
+      "yolov5": {
+        "name": "save_period",
+        "default": -1,
+        "type": "int",
+        "choices": null,
+        "description": "",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "save_period",
+        "default": -1,
+        "type": "int",
+        "description": "save checkpoint every N epochs; disabled if < 1",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "save_period",
+        "default": -1,
+        "type": "int",
+        "description": "Save checkpoint every x epochs (disabled if < 1)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "save_txt": {
+      "yolov5": {
+        "name": "save_txt",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "save results to *.txt",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "save_txt",
+        "default": false,
+        "type": "bool",
+        "description": "save results as .txt files (xywh format)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "save_txt",
+        "default": false,
+        "type": "bool",
+        "description": "save results as .txt file",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "scale": {
+      "yolov5": {
+        "name": "scale",
+        "default": 0.491,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "scale",
+        "default": 0.5,
+        "type": "float",
+        "description": "scale gain (+/-)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "scale",
+        "default": 0.5,
+        "type": "float",
+        "description": "image scale (+/- gain)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "seed": {
+      "yolov5": {
+        "name": "seed",
+        "default": 0,
+        "type": "int",
+        "choices": null,
+        "description": "Global training seed",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "seed",
+        "default": 0,
+        "type": "int",
+        "description": "random seed for reproducibility",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "seed",
+        "default": 0,
+        "type": "int",
+        "description": "random seed for reproducibility",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "shear": {
+      "yolov5": {
+        "name": "shear",
+        "default": 0.0,
+        "type": "float",
+        "description": "",
+        "min": -180.0,
+        "max": 180.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "shear",
+        "default": 0.0,
+        "type": "float",
+        "description": "shear degrees (+/-)",
+        "min": -180.0,
+        "max": 180.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "shear",
+        "default": 0.0,
+        "type": "float",
+        "description": "image shear (+/- deg)",
+        "min": -180.0,
+        "max": 180.0,
+        "choices": null,
+        "required": false
+      }
+    },
+    "single_cls": {
+      "yolov5": {
+        "name": "single_cls",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "train multi-class data as single-class",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "single_cls",
+        "default": false,
+        "type": "bool",
+        "description": "treat all classes as a single class",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "single_cls",
+        "default": false,
+        "type": "bool",
+        "description": "train multi-class data as single-class",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "task": {
+      "yolov5": {
+        "name": "task",
+        "default": "val",
+        "type": "string",
+        "choices": null,
+        "description": "train, val, test, speed or study",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "task",
+        "default": "detect",
+        "type": "choice",
+        "description": "YOLO task, i.e. detect, segment, classify, pose, obb",
+        "min": null,
+        "max": null,
+        "choices": [
+          "detect",
+          "segment",
+          "classify",
+          "pose",
+          "obb"
+        ],
+        "required": false
+      },
+      "yolov10": {
+        "name": "task",
+        "default": "detect",
+        "type": "choice",
+        "description": "YOLO task, i.e. detect, segment, classify, pose",
+        "min": null,
+        "max": null,
+        "choices": [
+          "detect",
+          "segment",
+          "classify",
+          "pose"
+        ],
+        "required": false
+      }
+    },
+    "translate": {
+      "yolov5": {
+        "name": "translate",
+        "default": 0.0902,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "translate",
+        "default": 0.1,
+        "type": "float",
+        "description": "translation fraction (+/-)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "translate",
+        "default": 0.1,
+        "type": "float",
+        "description": "image translation (+/- fraction)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "verbose": {
+      "yolov5": {
+        "name": "verbose",
+        "default": false,
+        "type": "bool",
+        "choices": null,
+        "description": "report mAP by class",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "verbose",
+        "default": true,
+        "type": "bool",
+        "description": "print verbose logs during training/val",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "verbose",
+        "default": true,
+        "type": "bool",
+        "description": "whether to print verbose output",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "warmup_bias_lr": {
+      "yolov5": {
+        "name": "warmup_bias_lr",
+        "default": 0.0711,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "warmup_bias_lr",
+        "default": 0.1,
+        "type": "float",
+        "description": "bias learning rate during warmup",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "warmup_bias_lr",
+        "default": 0.1,
+        "type": "float",
+        "description": "warmup initial bias lr",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      }
+    },
+    "warmup_epochs": {
+      "yolov5": {
+        "name": "warmup_epochs",
+        "default": 1.33,
+        "type": "float",
+        "description": "",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "warmup_epochs",
+        "default": 3.0,
+        "type": "float",
+        "description": "warmup epochs (fractions allowed)",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "warmup_epochs",
+        "default": 3.0,
+        "type": "float",
+        "description": "warmup epochs (fractions ok)",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "warmup_momentum": {
+      "yolov5": {
+        "name": "warmup_momentum",
+        "default": 0.86,
+        "type": "float",
+        "description": "",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "warmup_momentum",
+        "default": 0.8,
+        "type": "float",
+        "description": "initial momentum during warmup",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "warmup_momentum",
+        "default": 0.8,
+        "type": "float",
+        "description": "warmup initial momentum",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      }
+    },
+    "weight_decay": {
+      "yolov5": {
+        "name": "weight_decay",
+        "default": 0.00058,
+        "type": "float",
+        "description": "",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "weight_decay",
+        "default": 0.0005,
+        "type": "float",
+        "description": "weight decay (L2 regularization)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "weight_decay",
+        "default": 0.0005,
+        "type": "float",
+        "description": "optimizer weight decay 5e-4",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "workers": {
+      "yolov5": {
+        "name": "workers",
+        "default": 8,
+        "type": "int",
+        "choices": null,
+        "description": "",
+        "min": null,
+        "max": null,
+        "required": false
+      },
+      "yolov8": {
+        "name": "workers",
+        "default": 8,
+        "type": "int",
+        "description": "dataloader workers (per RANK if DDP)",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "yolov10": {
+        "name": "workers",
+        "default": 8,
+        "type": "int",
+        "description": "number of worker threads for data loading (per RANK if DDP)",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    }
+  },
+  "version_specific": {
+    "yolov5_only": [
+      {
+        "name": "anchor_t",
+        "info": {
+          "name": "anchor_t",
+          "default": 3.44,
+          "type": "float",
+          "description": "",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "anchors",
+        "info": {
+          "name": "anchors",
+          "default": 3.2,
+          "type": "float",
+          "description": "",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "artifact_alias",
+        "info": {
+          "name": "artifact_alias",
+          "default": "latest",
+          "type": "string",
+          "choices": null,
+          "description": "Version of dataset artifact to use",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "batch_size",
+        "info": {
+          "name": "batch_size",
+          "default": 16,
+          "type": "int",
+          "choices": null,
+          "description": "total batch size for all GPUs, -1 for autobatch",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "bbox_interval",
+        "info": {
+          "name": "bbox_interval",
+          "default": -1,
+          "type": "int",
+          "choices": null,
+          "description": "Set bounding-box image logging interval",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "bucket",
+        "info": {
+          "name": "bucket",
+          "default": "",
+          "type": "string",
+          "choices": null,
+          "description": "gsutil bucket",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "cls_pw",
+        "info": {
+          "name": "cls_pw",
+          "default": 0.825,
+          "type": "float",
+          "description": "",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "conf_thres",
+        "info": {
+          "name": "conf_thres",
+          "default": 0.001,
+          "type": "float",
+          "choices": null,
+          "description": "confidence threshold",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "entity",
+        "info": {
+          "name": "entity",
+          "default": null,
+          "type": "string",
+          "choices": null,
+          "description": "Entity",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "evolve",
+        "info": {
+          "name": "evolve",
+          "default": null,
+          "type": "int",
+          "choices": null,
+          "description": "evolve hyperparameters for x generations",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "evolve_population",
+        "info": {
+          "name": "evolve_population",
+          "default": "ROOT / \"data/hyps\"",
+          "type": "string",
+          "choices": null,
+          "description": "location for loading population",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "fl_gamma",
+        "info": {
+          "name": "fl_gamma",
+          "default": 0.0,
+          "type": "float",
+          "description": "",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "hyp",
+        "info": {
+          "name": "hyp",
+          "default": "ROOT / \"data/hyps/hyp.scratch-low.yaml\"",
+          "type": "string",
+          "choices": null,
+          "description": "hyperparameters path",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "image_weights",
+        "info": {
+          "name": "image_weights",
+          "default": false,
+          "type": "bool",
+          "choices": null,
+          "description": "use weighted image selection for training",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "iou_t",
+        "info": {
+          "name": "iou_t",
+          "default": 0.2,
+          "type": "float",
+          "description": "",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "iou_thres",
+        "info": {
+          "name": "iou_thres",
+          "default": 0.6,
+          "type": "float",
+          "choices": null,
+          "description": "NMS IoU threshold",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "local_rank",
+        "info": {
+          "name": "local_rank",
+          "default": -1,
+          "type": "int",
+          "choices": null,
+          "description": "Automatic DDP Multi-GPU argument, do not modify",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "ndjson_console",
+        "info": {
+          "name": "ndjson_console",
+          "default": false,
+          "type": "bool",
+          "choices": null,
+          "description": "Log ndjson to console",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "ndjson_file",
+        "info": {
+          "name": "ndjson_file",
+          "default": false,
+          "type": "bool",
+          "choices": null,
+          "description": "Log ndjson to file",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "noautoanchor",
+        "info": {
+          "name": "noautoanchor",
+          "default": false,
+          "type": "bool",
+          "choices": null,
+          "description": "disable AutoAnchor",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "noplots",
+        "info": {
+          "name": "noplots",
+          "default": false,
+          "type": "bool",
+          "choices": null,
+          "description": "save no plot files",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "nosave",
+        "info": {
+          "name": "nosave",
+          "default": false,
+          "type": "bool",
+          "choices": null,
+          "description": "only save final checkpoint",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "noval",
+        "info": {
+          "name": "noval",
+          "default": false,
+          "type": "bool",
+          "choices": null,
+          "description": "only validate final epoch",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "obj",
+        "info": {
+          "name": "obj",
+          "default": 0.632,
+          "type": "float",
+          "description": "",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "obj_pw",
+        "info": {
+          "name": "obj_pw",
+          "default": 1.0,
+          "type": "float",
+          "description": "",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "quad",
+        "info": {
+          "name": "quad",
+          "default": false,
+          "type": "bool",
+          "choices": null,
+          "description": "quad dataloader",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "resume_evolve",
+        "info": {
+          "name": "resume_evolve",
+          "default": null,
+          "type": "string",
+          "choices": null,
+          "description": "resume evolve from last generation",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "sync_bn",
+        "info": {
+          "name": "sync_bn",
+          "default": false,
+          "type": "bool",
+          "choices": null,
+          "description": "use SyncBatchNorm, only available in DDP mode",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "upload_dataset",
+        "info": {
+          "name": "upload_dataset",
+          "default": false,
+          "type": "string",
+          "choices": null,
+          "description": "Upload data, ",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      },
+      {
+        "name": "weights",
+        "info": {
+          "name": "weights",
+          "default": "ROOT / \"yolov5s.pt\"",
+          "type": "string",
+          "choices": null,
+          "description": "initial weights path",
+          "min": null,
+          "max": null,
+          "required": false
+        }
+      }
+    ],
+    "yolov8_only": [
+      {
+        "name": "compile",
+        "info": {
+          "name": "compile",
+          "default": false,
+          "type": "string",
+          "description": "enable torch.compile() backend='inductor'; True=\"default\", False=off, or \"default|reduce-overhead|max-autotune-no-cudagraphs\"",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "copy_paste_mode",
+        "info": {
+          "name": "copy_paste_mode",
+          "default": "flip",
+          "type": "choice",
+          "description": "copy-paste strategy for segmentation: flip or mixup",
+          "min": null,
+          "max": null,
+          "choices": [
+            "flip",
+            "mixup"
+          ],
+          "required": false
+        }
+      },
+      {
+        "name": "cutmix",
+        "info": {
+          "name": "cutmix",
+          "default": 0.0,
+          "type": "float",
+          "description": "CutMix augmentation probability",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      }
+    ],
+    "yolov10_only": [
+      {
+        "name": "crop_fraction",
+        "info": {
+          "name": "crop_fraction",
+          "default": 1.0,
+          "type": "float",
+          "description": "image crop fraction for classification evaluation/inference (0-1)",
+          "min": 0.0,
+          "max": 1.0,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "val_period",
+        "info": {
+          "name": "val_period",
+          "default": 1,
+          "type": "int",
+          "description": "Validation every x epochs",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      }
+    ],
+    "v5_v8_common": [],
+    "v8_v10_common": [
+      {
+        "name": "agnostic_nms",
+        "yolov8": {
+          "name": "agnostic_nms",
+          "default": false,
+          "type": "bool",
+          "description": "class-agnostic NMS",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "agnostic_nms",
+          "default": false,
+          "type": "bool",
+          "description": "class-agnostic NMS",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "amp",
+        "yolov8": {
+          "name": "amp",
+          "default": true,
+          "type": "bool",
+          "description": "Automatic Mixed Precision  training; True runs AMP capability check",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "amp",
+          "default": true,
+          "type": "choice",
+          "description": "Automatic Mixed Precision  training, choices=[True, False], True runs AMP check",
+          "min": null,
+          "max": null,
+          "choices": [
+            "True",
+            "False"
+          ],
+          "required": false
+        }
+      },
+      {
+        "name": "auto_augment",
+        "yolov8": {
+          "name": "auto_augment",
+          "default": "randaugment",
+          "type": "choice",
+          "description": "classification auto augmentation policy: randaugment, autoaugment, augmix",
+          "min": null,
+          "max": null,
+          "choices": [
+            "randaugment",
+            "autoaugment",
+            "augmix"
+          ],
+          "required": false
+        },
+        "yolov10": {
+          "name": "auto_augment",
+          "default": "randaugment",
+          "type": "string",
+          "description": "auto augmentation policy for classification (randaugment, autoaugment, augmix)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "batch",
+        "yolov8": {
+          "name": "batch",
+          "default": 16,
+          "type": "int",
+          "description": "batch size; use -1 for AutoBatch",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "batch",
+          "default": 16,
+          "type": "int",
+          "description": "number of images per batch (-1 for AutoBatch)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "bgr",
+        "yolov8": {
+          "name": "bgr",
+          "default": 0.0,
+          "type": "float",
+          "description": "RGB\u2194BGR channel swap probability",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "bgr",
+          "default": 0.0,
+          "type": "float",
+          "description": "image channel BGR",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "classes",
+        "yolov8": {
+          "name": "classes",
+          "default": null,
+          "type": "string",
+          "description": "(int | list[int], optional) filter by class id, e.g. 0 or [0,2,3]",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "classes",
+          "default": null,
+          "type": "choice",
+          "description": "(int | list[int], optional) filter results by class, i.e. classes=0, or classes=[0,2,3]",
+          "min": null,
+          "max": null,
+          "choices": [
+            "classes=0",
+            "or classes=[0",
+            "2",
+            "3]"
+          ],
+          "required": false
+        }
+      },
+      {
+        "name": "close_mosaic",
+        "yolov8": {
+          "name": "close_mosaic",
+          "default": 10,
+          "type": "int",
+          "description": "disable mosaic augmentation for final N epochs (0 to keep enabled)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "close_mosaic",
+          "default": 10,
+          "type": "int",
+          "description": "disable mosaic augmentation for final epochs (0 to disable)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "conf",
+        "yolov8": {
+          "name": "conf",
+          "default": null,
+          "type": "string",
+          "description": "(float, optional) confidence threshold; defaults: predict=0.25, val=0.001",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "conf",
+          "default": null,
+          "type": "string",
+          "description": "(float, optional) object confidence threshold for detection (default 0.25 predict, 0.001 val)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "deterministic",
+        "yolov8": {
+          "name": "deterministic",
+          "default": true,
+          "type": "bool",
+          "description": "enable deterministic ops; reproducible but may be slower",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "deterministic",
+          "default": true,
+          "type": "bool",
+          "description": "whether to enable deterministic mode",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "dfl",
+        "yolov8": {
+          "name": "dfl",
+          "default": 1.5,
+          "type": "float",
+          "description": "distribution focal loss gain",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "dfl",
+          "default": 1.5,
+          "type": "float",
+          "description": "dfl loss gain",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "dropout",
+        "yolov8": {
+          "name": "dropout",
+          "default": 0.0,
+          "type": "float",
+          "description": "dropout for classification head (classify only)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "dropout",
+          "default": 0.0,
+          "type": "float",
+          "description": "use dropout regularization (classify train only)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "dynamic",
+        "yolov8": {
+          "name": "dynamic",
+          "default": false,
+          "type": "bool",
+          "description": "dynamic shapes for torchscript, onnx, openvino, engine; enable variable image sizes",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "dynamic",
+          "default": false,
+          "type": "bool",
+          "description": "ONNX/TF/TensorRT: dynamic axes",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "embed",
+        "yolov8": {
+          "name": "embed",
+          "default": null,
+          "type": "string",
+          "description": "(list[int], optional) return feature embeddings from given layer indices",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "embed",
+          "default": null,
+          "type": "string",
+          "description": "(list[int], optional) return feature vectors/embeddings from given layers",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "erasing",
+        "yolov8": {
+          "name": "erasing",
+          "default": 0.4,
+          "type": "float",
+          "description": "random erasing probability for classification (0\u20130.9), <1.0",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "erasing",
+          "default": 0.4,
+          "type": "float",
+          "description": "probability of random erasing during classification training (0-1)",
+          "min": 0.0,
+          "max": 1.0,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "format",
+        "yolov8": {
+          "name": "format",
+          "default": "torchscript",
+          "type": "choice",
+          "description": "target format, e.g. torchscript|onnx|openvino|engine|coreml|saved_model|pb|tflite|edgetpu|tfjs|paddle|mnn|ncnn|imx|rknn|executorch",
+          "min": null,
+          "max": null,
+          "choices": [
+            "torchscript",
+            "onnx",
+            "openvino",
+            "engine",
+            "coreml",
+            "saved_model",
+            "pb",
+            "tflite",
+            "edgetpu",
+            "tfjs",
+            "paddle",
+            "mnn",
+            "ncnn",
+            "imx",
+            "rknn",
+            "executorch"
+          ],
+          "required": false
+        },
+        "yolov10": {
+          "name": "format",
+          "default": "torchscript",
+          "type": "string",
+          "description": "format to export to, choices at https://docs.ultralytics.com/modes/export/#export-formats",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "fraction",
+        "yolov8": {
+          "name": "fraction",
+          "default": 1.0,
+          "type": "float",
+          "description": "fraction of training dataset to use (1.0 = all)",
+          "min": 0.0,
+          "max": 1.0,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "fraction",
+          "default": 1.0,
+          "type": "float",
+          "description": "dataset fraction to train on (default is 1.0, all images in train set)",
+          "min": 0.0,
+          "max": 1.0,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "int8",
+        "yolov8": {
+          "name": "int8",
+          "default": false,
+          "type": "bool",
+          "description": "INT8/PTQ where supported (openvino, tflite, tfjs, engine, imx); needs calibration data/fraction",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "int8",
+          "default": false,
+          "type": "bool",
+          "description": "CoreML/TF INT8 quantization",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "iou",
+        "yolov8": {
+          "name": "iou",
+          "default": 0.7,
+          "type": "float",
+          "description": "IoU threshold used for NMS",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "iou",
+          "default": 0.7,
+          "type": "float",
+          "description": "intersection over union  threshold for NMS",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "keras",
+        "yolov8": {
+          "name": "keras",
+          "default": false,
+          "type": "bool",
+          "description": "TF SavedModel only (format=saved_model); enable Keras layers during export",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "keras",
+          "default": false,
+          "type": "bool",
+          "description": "use Kera=s",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "kobj",
+        "yolov8": {
+          "name": "kobj",
+          "default": 1.0,
+          "type": "float",
+          "description": "keypoint objectness loss gain (pose tasks)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "kobj",
+          "default": 1.0,
+          "type": "float",
+          "description": "keypoint obj loss gain",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "line_width",
+        "yolov8": {
+          "name": "line_width",
+          "default": null,
+          "type": "string",
+          "description": "(int, optional) line width of boxes; auto-scales with image size if not set",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "line_width",
+          "default": null,
+          "type": "string",
+          "description": "(int, optional) line width of the bounding boxes. Scaled to image size if None.",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "mask_ratio",
+        "yolov8": {
+          "name": "mask_ratio",
+          "default": 4,
+          "type": "int",
+          "description": "mask downsample ratio (segment only)",
+          "min": 0.0,
+          "max": 1.0,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "mask_ratio",
+          "default": 4,
+          "type": "int",
+          "description": "mask downsample ratio (segment train only)",
+          "min": 0.0,
+          "max": 1.0,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "mode",
+        "yolov8": {
+          "name": "mode",
+          "default": "train",
+          "type": "choice",
+          "description": "YOLO mode, i.e. train, val, predict, export, track, benchmark",
+          "min": null,
+          "max": null,
+          "choices": [
+            "train",
+            "val",
+            "predict",
+            "export",
+            "track",
+            "benchmark"
+          ],
+          "required": false
+        },
+        "yolov10": {
+          "name": "mode",
+          "default": "train",
+          "type": "choice",
+          "description": "YOLO mode, i.e. train, val, predict, export, track, benchmark",
+          "min": null,
+          "max": null,
+          "choices": [
+            "train",
+            "val",
+            "predict",
+            "export",
+            "track",
+            "benchmark"
+          ],
+          "required": false
+        }
+      },
+      {
+        "name": "model",
+        "yolov8": {
+          "name": "model",
+          "default": null,
+          "type": "string",
+          "description": "(str, optional) path to model file, i.e. yolov8n.pt or yolov8n.yaml",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "model",
+          "default": null,
+          "type": "choice",
+          "description": "(str, optional) path to model file, i.e. yolov8n.pt, yolov8n.yaml",
+          "min": null,
+          "max": null,
+          "choices": [
+            "yolov8n.pt",
+            "yolov8n.yaml"
+          ],
+          "required": false
+        }
+      },
+      {
+        "name": "nbs",
+        "yolov8": {
+          "name": "nbs",
+          "default": 64,
+          "type": "int",
+          "description": "nominal batch size used for loss normalization",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "nbs",
+          "default": 64,
+          "type": "int",
+          "description": "nominal batch size",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "nms",
+        "yolov8": {
+          "name": "nms",
+          "default": false,
+          "type": "bool",
+          "description": "fuse NMS into exported model when backend supports; if True, conf/iou apply (agnostic_nms except coreml)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "nms",
+          "default": false,
+          "type": "bool",
+          "description": "CoreML: add NMS",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "opset",
+        "yolov8": {
+          "name": "opset",
+          "default": null,
+          "type": "string",
+          "description": "(int, optional) ONNX/engine only; opset version for export; leave unset to use a tested default",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "opset",
+          "default": null,
+          "type": "string",
+          "description": "(int, optional) ONNX: opset version",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "optimize",
+        "yolov8": {
+          "name": "optimize",
+          "default": false,
+          "type": "bool",
+          "description": "TorchScript only; apply mobile optimizations to the scripted model",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "optimize",
+          "default": false,
+          "type": "bool",
+          "description": "TorchScript: optimize for mobile",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "overlap_mask",
+        "yolov8": {
+          "name": "overlap_mask",
+          "default": true,
+          "type": "bool",
+          "description": "merge instance masks into one mask during training (segment only)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "overlap_mask",
+          "default": true,
+          "type": "bool",
+          "description": "masks should overlap during training (segment train only)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "plots",
+        "yolov8": {
+          "name": "plots",
+          "default": true,
+          "type": "bool",
+          "description": "save plots and images during train/val",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "plots",
+          "default": true,
+          "type": "bool",
+          "description": "save plots and images during train/val",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "pose",
+        "yolov8": {
+          "name": "pose",
+          "default": 12.0,
+          "type": "float",
+          "description": "pose loss gain (pose tasks)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "pose",
+          "default": 12.0,
+          "type": "float",
+          "description": "pose loss gain",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "pretrained",
+        "yolov8": {
+          "name": "pretrained",
+          "default": true,
+          "type": "string",
+          "description": "use pretrained weights  or load weights from path",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "pretrained",
+          "default": true,
+          "type": "string",
+          "description": "whether to use a pretrained model  or a model to load weights from",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "profile",
+        "yolov8": {
+          "name": "profile",
+          "default": false,
+          "type": "bool",
+          "description": "profile ONNX/TensorRT speeds during training for loggers",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "profile",
+          "default": false,
+          "type": "bool",
+          "description": "profile ONNX and TensorRT speeds during training for loggers",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "retina_masks",
+        "yolov8": {
+          "name": "retina_masks",
+          "default": false,
+          "type": "bool",
+          "description": "use high-resolution segmentation masks",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "retina_masks",
+          "default": false,
+          "type": "bool",
+          "description": "use high-resolution segmentation masks",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "save",
+        "yolov8": {
+          "name": "save",
+          "default": true,
+          "type": "bool",
+          "description": "save train checkpoints and predict results",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "save",
+          "default": true,
+          "type": "bool",
+          "description": "save train checkpoints and predict results",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "save_crop",
+        "yolov8": {
+          "name": "save_crop",
+          "default": false,
+          "type": "bool",
+          "description": "save cropped prediction regions to files",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "save_crop",
+          "default": false,
+          "type": "bool",
+          "description": "save cropped images with results",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "save_frames",
+        "yolov8": {
+          "name": "save_frames",
+          "default": false,
+          "type": "bool",
+          "description": "save individual frames from video predictions",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "save_frames",
+          "default": false,
+          "type": "bool",
+          "description": "save predicted individual video frames",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "show",
+        "yolov8": {
+          "name": "show",
+          "default": false,
+          "type": "bool",
+          "description": "show images/videos in a window if supported",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "show",
+          "default": false,
+          "type": "bool",
+          "description": "show predicted images and videos if environment allows",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "show_boxes",
+        "yolov8": {
+          "name": "show_boxes",
+          "default": true,
+          "type": "bool",
+          "description": "draw bounding boxes on images",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "show_boxes",
+          "default": true,
+          "type": "bool",
+          "description": "show prediction boxes",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "show_conf",
+        "yolov8": {
+          "name": "show_conf",
+          "default": true,
+          "type": "bool",
+          "description": "draw confidence values on images, e.g. '0.99'",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "show_conf",
+          "default": true,
+          "type": "bool",
+          "description": "show prediction confidence, i.e. '0.99'",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "show_labels",
+        "yolov8": {
+          "name": "show_labels",
+          "default": true,
+          "type": "bool",
+          "description": "draw class labels on images, e.g. 'person'",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "show_labels",
+          "default": true,
+          "type": "bool",
+          "description": "show prediction labels, i.e. 'person'",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "simplify",
+        "yolov8": {
+          "name": "simplify",
+          "default": true,
+          "type": "bool",
+          "description": "ONNX/engine only; run graph simplifier for cleaner ONNX before runtime conversion",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "simplify",
+          "default": false,
+          "type": "bool",
+          "description": "ONNX: simplify model using `onnxslim`",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "source",
+        "yolov8": {
+          "name": "source",
+          "default": null,
+          "type": "string",
+          "description": "(str, optional) path/dir/URL/stream for images or videos; e.g. 'ultralytics/assets' or '0' for webcam",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "source",
+          "default": null,
+          "type": "string",
+          "description": "(str, optional) source directory for images or videos",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "split",
+        "yolov8": {
+          "name": "split",
+          "default": "val",
+          "type": "string",
+          "description": "dataset split to evaluate: 'val', 'test' or 'train'",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "split",
+          "default": "val",
+          "type": "choice",
+          "description": "dataset split to use for validation, i.e. 'val', 'test' or 'train'",
+          "min": null,
+          "max": null,
+          "choices": [
+            "val",
+            "test' or 'train"
+          ],
+          "required": false
+        }
+      },
+      {
+        "name": "stream_buffer",
+        "yolov8": {
+          "name": "stream_buffer",
+          "default": false,
+          "type": "bool",
+          "description": "True buffers all frames; False keeps the most recent frame for low-latency streams",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "stream_buffer",
+          "default": false,
+          "type": "bool",
+          "description": "buffer all streaming frames  or return the most recent frame",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "time",
+        "yolov8": {
+          "name": "time",
+          "default": null,
+          "type": "string",
+          "description": "(float, optional) max hours to train; overrides epochs if set",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "time",
+          "default": null,
+          "type": "string",
+          "description": "(float, optional) number of hours to train for, overrides epochs if supplied",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "tracker",
+        "yolov8": {
+          "name": "tracker",
+          "default": "botsort.yaml",
+          "type": "string",
+          "description": "tracker config file: botsort.yaml or bytetrack.yaml",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "tracker",
+          "default": "botsort.yaml",
+          "type": "choice",
+          "description": "tracker type, choices=[botsort.yaml, bytetrack.yaml]",
+          "min": null,
+          "max": null,
+          "choices": [
+            "botsort.yaml",
+            "bytetrack.yaml"
+          ],
+          "required": false
+        }
+      },
+      {
+        "name": "val",
+        "yolov8": {
+          "name": "val",
+          "default": true,
+          "type": "bool",
+          "description": "run validation/testing during training",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "val",
+          "default": true,
+          "type": "bool",
+          "description": "validate/test during training",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "vid_stride",
+        "yolov8": {
+          "name": "vid_stride",
+          "default": 1,
+          "type": "int",
+          "description": "read every Nth frame for video sources",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "vid_stride",
+          "default": 1,
+          "type": "int",
+          "description": "video frame-rate stride",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "visualize",
+        "yolov8": {
+          "name": "visualize",
+          "default": false,
+          "type": "bool",
+          "description": "visualize model features  or TP/FP/FN confusion",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "visualize",
+          "default": false,
+          "type": "bool",
+          "description": "visualize model features",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "workspace",
+        "yolov8": {
+          "name": "workspace",
+          "default": null,
+          "type": "string",
+          "description": "(float, optional) engine  only; workspace size in GiB, e.g. 4",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "workspace",
+          "default": 4,
+          "type": "int",
+          "description": "TensorRT: workspace size",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      }
+    ],
+    "v5_v10_common": [
+      {
+        "name": "label_smoothing",
+        "yolov5": {
+          "name": "label_smoothing",
+          "default": 0.0,
+          "type": "float",
+          "choices": null,
+          "description": "Label smoothing epsilon",
+          "min": null,
+          "max": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "label_smoothing",
+          "default": 0.0,
+          "type": "float",
+          "description": "label smoothing",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      },
+      {
+        "name": "save_hybrid",
+        "yolov5": {
+          "name": "save_hybrid",
+          "default": false,
+          "type": "bool",
+          "choices": null,
+          "description": "save label+prediction hybrid results to *.txt",
+          "min": null,
+          "max": null,
+          "required": false
+        },
+        "yolov10": {
+          "name": "save_hybrid",
+          "default": false,
+          "type": "bool",
+          "description": "save hybrid version of labels (labels + additional predictions)",
+          "min": null,
+          "max": null,
+          "choices": null,
+          "required": false
+        }
+      }
+    ]
+  },
+  "category_comparison": {
+    "yolov5": {
+      "training": 16,
+      "optimizer": 8,
+      "model_architecture": 3,
+      "data_augmentation": 13,
+      "loss_functions": 12,
+      "validation": 7,
+      "logging": 10,
+      "system": 6,
+      "other": 8
+    },
+    "yolov8": {
+      "training": 23,
+      "optimizer": 8,
+      "model_architecture": 5,
+      "data_augmentation": 19,
+      "loss_functions": 8,
+      "validation": 8,
+      "inference": 9,
+      "export": 9,
+      "logging": 9,
+      "system": 6,
+      "other": 1
+    },
+    "yolov10": {
+      "training": 23,
+      "optimizer": 8,
+      "model_architecture": 5,
+      "data_augmentation": 17,
+      "loss_functions": 9,
+      "validation": 10,
+      "inference": 9,
+      "export": 9,
+      "logging": 9,
+      "system": 6,
+      "other": 1
+    }
+  }
+}

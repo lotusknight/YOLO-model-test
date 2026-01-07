@@ -1,0 +1,2222 @@
+{
+  "version": "YOLOv8",
+  "total_parameters": 105,
+  "all_parameters": {
+    "task": {
+      "name": "task",
+      "default": "detect",
+      "type": "choice",
+      "description": "YOLO task, i.e. detect, segment, classify, pose, obb",
+      "min": null,
+      "max": null,
+      "choices": [
+        "detect",
+        "segment",
+        "classify",
+        "pose",
+        "obb"
+      ],
+      "required": false
+    },
+    "mode": {
+      "name": "mode",
+      "default": "train",
+      "type": "choice",
+      "description": "YOLO mode, i.e. train, val, predict, export, track, benchmark",
+      "min": null,
+      "max": null,
+      "choices": [
+        "train",
+        "val",
+        "predict",
+        "export",
+        "track",
+        "benchmark"
+      ],
+      "required": false
+    },
+    "model": {
+      "name": "model",
+      "default": null,
+      "type": "string",
+      "description": "(str, optional) path to model file, i.e. yolov8n.pt or yolov8n.yaml",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "data": {
+      "name": "data",
+      "default": null,
+      "type": "string",
+      "description": "(str, optional) path to data file, i.e. coco8.yaml",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "epochs": {
+      "name": "epochs",
+      "default": 100,
+      "type": "int",
+      "description": "number of epochs to train for",
+      "min": 0,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "time": {
+      "name": "time",
+      "default": null,
+      "type": "string",
+      "description": "(float, optional) max hours to train; overrides epochs if set",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "patience": {
+      "name": "patience",
+      "default": 100,
+      "type": "int",
+      "description": "early stop after N epochs without val improvement",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "batch": {
+      "name": "batch",
+      "default": 16,
+      "type": "int",
+      "description": "batch size; use -1 for AutoBatch",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "imgsz": {
+      "name": "imgsz",
+      "default": 640,
+      "type": "int",
+      "description": "train/val use int ; predict/export may use [h,w]",
+      "min": 32,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "save": {
+      "name": "save",
+      "default": true,
+      "type": "bool",
+      "description": "save train checkpoints and predict results",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "save_period": {
+      "name": "save_period",
+      "default": -1,
+      "type": "int",
+      "description": "save checkpoint every N epochs; disabled if < 1",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "cache": {
+      "name": "cache",
+      "default": false,
+      "type": "string",
+      "description": "cache images in RAM (True/'ram') or on 'disk' to speed dataloading; False disables",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "device": {
+      "name": "device",
+      "default": null,
+      "type": "int",
+      "description": "device: 0 or [0,1,2,3] for CUDA, 'cpu'/'mps', or -1/[-1,-1] to auto-select idle GPUs",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "workers": {
+      "name": "workers",
+      "default": 8,
+      "type": "int",
+      "description": "dataloader workers (per RANK if DDP)",
+      "min": 0,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "project": {
+      "name": "project",
+      "default": null,
+      "type": "string",
+      "description": "(str, optional) project name for results root",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "name": {
+      "name": "name",
+      "default": null,
+      "type": "string",
+      "description": "(str, optional) experiment name; results in 'project/name'",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "exist_ok": {
+      "name": "exist_ok",
+      "default": false,
+      "type": "bool",
+      "description": "overwrite existing 'project/name' if True",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "pretrained": {
+      "name": "pretrained",
+      "default": true,
+      "type": "string",
+      "description": "use pretrained weights  or load weights from path",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "optimizer": {
+      "name": "optimizer",
+      "default": "auto",
+      "type": "choice",
+      "description": "optimizer: SGD, Adam, Adamax, AdamW, NAdam, RAdam, RMSProp, or auto",
+      "min": null,
+      "max": null,
+      "choices": [
+        "SGD",
+        "Adam",
+        "Adamax",
+        "AdamW",
+        "NAdam",
+        "RAdam",
+        "RMSProp",
+        "auto"
+      ],
+      "required": false
+    },
+    "verbose": {
+      "name": "verbose",
+      "default": true,
+      "type": "bool",
+      "description": "print verbose logs during training/val",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "seed": {
+      "name": "seed",
+      "default": 0,
+      "type": "int",
+      "description": "random seed for reproducibility",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "deterministic": {
+      "name": "deterministic",
+      "default": true,
+      "type": "bool",
+      "description": "enable deterministic ops; reproducible but may be slower",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "single_cls": {
+      "name": "single_cls",
+      "default": false,
+      "type": "bool",
+      "description": "treat all classes as a single class",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "rect": {
+      "name": "rect",
+      "default": false,
+      "type": "bool",
+      "description": "rectangular batches for train; rectangular batching for val when mode='val'",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "cos_lr": {
+      "name": "cos_lr",
+      "default": false,
+      "type": "bool",
+      "description": "cosine learning rate scheduler",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "close_mosaic": {
+      "name": "close_mosaic",
+      "default": 10,
+      "type": "int",
+      "description": "disable mosaic augmentation for final N epochs (0 to keep enabled)",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "resume": {
+      "name": "resume",
+      "default": false,
+      "type": "bool",
+      "description": "resume training from last checkpoint in the run dir",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "amp": {
+      "name": "amp",
+      "default": true,
+      "type": "bool",
+      "description": "Automatic Mixed Precision  training; True runs AMP capability check",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "fraction": {
+      "name": "fraction",
+      "default": 1.0,
+      "type": "float",
+      "description": "fraction of training dataset to use (1.0 = all)",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "profile": {
+      "name": "profile",
+      "default": false,
+      "type": "bool",
+      "description": "profile ONNX/TensorRT speeds during training for loggers",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "freeze": {
+      "name": "freeze",
+      "default": null,
+      "type": "int",
+      "description": "(int | list, optional) freeze first N layers  or specific layer indices",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "multi_scale": {
+      "name": "multi_scale",
+      "default": false,
+      "type": "bool",
+      "description": "multiscale training by varying image size",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "compile": {
+      "name": "compile",
+      "default": false,
+      "type": "string",
+      "description": "enable torch.compile() backend='inductor'; True=\"default\", False=off, or \"default|reduce-overhead|max-autotune-no-cudagraphs\"",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "overlap_mask": {
+      "name": "overlap_mask",
+      "default": true,
+      "type": "bool",
+      "description": "merge instance masks into one mask during training (segment only)",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "mask_ratio": {
+      "name": "mask_ratio",
+      "default": 4,
+      "type": "int",
+      "description": "mask downsample ratio (segment only)",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "dropout": {
+      "name": "dropout",
+      "default": 0.0,
+      "type": "float",
+      "description": "dropout for classification head (classify only)",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "val": {
+      "name": "val",
+      "default": true,
+      "type": "bool",
+      "description": "run validation/testing during training",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "split": {
+      "name": "split",
+      "default": "val",
+      "type": "string",
+      "description": "dataset split to evaluate: 'val', 'test' or 'train'",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "save_json": {
+      "name": "save_json",
+      "default": false,
+      "type": "bool",
+      "description": "save results to COCO JSON for external evaluation",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "conf": {
+      "name": "conf",
+      "default": null,
+      "type": "string",
+      "description": "(float, optional) confidence threshold; defaults: predict=0.25, val=0.001",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "iou": {
+      "name": "iou",
+      "default": 0.7,
+      "type": "float",
+      "description": "IoU threshold used for NMS",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "max_det": {
+      "name": "max_det",
+      "default": 300,
+      "type": "int",
+      "description": "maximum number of detections per image",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "half": {
+      "name": "half",
+      "default": false,
+      "type": "bool",
+      "description": "use half precision  if supported",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "dnn": {
+      "name": "dnn",
+      "default": false,
+      "type": "bool",
+      "description": "use OpenCV DNN for ONNX inference",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "plots": {
+      "name": "plots",
+      "default": true,
+      "type": "bool",
+      "description": "save plots and images during train/val",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "source": {
+      "name": "source",
+      "default": null,
+      "type": "string",
+      "description": "(str, optional) path/dir/URL/stream for images or videos; e.g. 'ultralytics/assets' or '0' for webcam",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "vid_stride": {
+      "name": "vid_stride",
+      "default": 1,
+      "type": "int",
+      "description": "read every Nth frame for video sources",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "stream_buffer": {
+      "name": "stream_buffer",
+      "default": false,
+      "type": "bool",
+      "description": "True buffers all frames; False keeps the most recent frame for low-latency streams",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "visualize": {
+      "name": "visualize",
+      "default": false,
+      "type": "bool",
+      "description": "visualize model features  or TP/FP/FN confusion",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "augment": {
+      "name": "augment",
+      "default": false,
+      "type": "bool",
+      "description": "apply test-time augmentation during prediction",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "agnostic_nms": {
+      "name": "agnostic_nms",
+      "default": false,
+      "type": "bool",
+      "description": "class-agnostic NMS",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "classes": {
+      "name": "classes",
+      "default": null,
+      "type": "string",
+      "description": "(int | list[int], optional) filter by class id, e.g. 0 or [0,2,3]",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "retina_masks": {
+      "name": "retina_masks",
+      "default": false,
+      "type": "bool",
+      "description": "use high-resolution segmentation masks",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "embed": {
+      "name": "embed",
+      "default": null,
+      "type": "string",
+      "description": "(list[int], optional) return feature embeddings from given layer indices",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "show": {
+      "name": "show",
+      "default": false,
+      "type": "bool",
+      "description": "show images/videos in a window if supported",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "save_frames": {
+      "name": "save_frames",
+      "default": false,
+      "type": "bool",
+      "description": "save individual frames from video predictions",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "save_txt": {
+      "name": "save_txt",
+      "default": false,
+      "type": "bool",
+      "description": "save results as .txt files (xywh format)",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "save_conf": {
+      "name": "save_conf",
+      "default": false,
+      "type": "bool",
+      "description": "save confidence scores with results",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "save_crop": {
+      "name": "save_crop",
+      "default": false,
+      "type": "bool",
+      "description": "save cropped prediction regions to files",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "show_labels": {
+      "name": "show_labels",
+      "default": true,
+      "type": "bool",
+      "description": "draw class labels on images, e.g. 'person'",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "show_conf": {
+      "name": "show_conf",
+      "default": true,
+      "type": "bool",
+      "description": "draw confidence values on images, e.g. '0.99'",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "show_boxes": {
+      "name": "show_boxes",
+      "default": true,
+      "type": "bool",
+      "description": "draw bounding boxes on images",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "line_width": {
+      "name": "line_width",
+      "default": null,
+      "type": "string",
+      "description": "(int, optional) line width of boxes; auto-scales with image size if not set",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "format": {
+      "name": "format",
+      "default": "torchscript",
+      "type": "choice",
+      "description": "target format, e.g. torchscript|onnx|openvino|engine|coreml|saved_model|pb|tflite|edgetpu|tfjs|paddle|mnn|ncnn|imx|rknn|executorch",
+      "min": null,
+      "max": null,
+      "choices": [
+        "torchscript",
+        "onnx",
+        "openvino",
+        "engine",
+        "coreml",
+        "saved_model",
+        "pb",
+        "tflite",
+        "edgetpu",
+        "tfjs",
+        "paddle",
+        "mnn",
+        "ncnn",
+        "imx",
+        "rknn",
+        "executorch"
+      ],
+      "required": false
+    },
+    "keras": {
+      "name": "keras",
+      "default": false,
+      "type": "bool",
+      "description": "TF SavedModel only (format=saved_model); enable Keras layers during export",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "optimize": {
+      "name": "optimize",
+      "default": false,
+      "type": "bool",
+      "description": "TorchScript only; apply mobile optimizations to the scripted model",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "int8": {
+      "name": "int8",
+      "default": false,
+      "type": "bool",
+      "description": "INT8/PTQ where supported (openvino, tflite, tfjs, engine, imx); needs calibration data/fraction",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "dynamic": {
+      "name": "dynamic",
+      "default": false,
+      "type": "bool",
+      "description": "dynamic shapes for torchscript, onnx, openvino, engine; enable variable image sizes",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "simplify": {
+      "name": "simplify",
+      "default": true,
+      "type": "bool",
+      "description": "ONNX/engine only; run graph simplifier for cleaner ONNX before runtime conversion",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "opset": {
+      "name": "opset",
+      "default": null,
+      "type": "string",
+      "description": "(int, optional) ONNX/engine only; opset version for export; leave unset to use a tested default",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "workspace": {
+      "name": "workspace",
+      "default": null,
+      "type": "string",
+      "description": "(float, optional) engine  only; workspace size in GiB, e.g. 4",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "nms": {
+      "name": "nms",
+      "default": false,
+      "type": "bool",
+      "description": "fuse NMS into exported model when backend supports; if True, conf/iou apply (agnostic_nms except coreml)",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "lr0": {
+      "name": "lr0",
+      "default": 0.01,
+      "type": "float",
+      "description": "initial learning rate (SGD=1e-2, Adam/AdamW=1e-3)",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "lrf": {
+      "name": "lrf",
+      "default": 0.01,
+      "type": "float",
+      "description": "final LR fraction; final LR = lr0 * lrf",
+      "min": 0.0,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "momentum": {
+      "name": "momentum",
+      "default": 0.937,
+      "type": "float",
+      "description": "SGD momentum or Adam beta1",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "weight_decay": {
+      "name": "weight_decay",
+      "default": 0.0005,
+      "type": "float",
+      "description": "weight decay (L2 regularization)",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "warmup_epochs": {
+      "name": "warmup_epochs",
+      "default": 3.0,
+      "type": "float",
+      "description": "warmup epochs (fractions allowed)",
+      "min": 0,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "warmup_momentum": {
+      "name": "warmup_momentum",
+      "default": 0.8,
+      "type": "float",
+      "description": "initial momentum during warmup",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "warmup_bias_lr": {
+      "name": "warmup_bias_lr",
+      "default": 0.1,
+      "type": "float",
+      "description": "bias learning rate during warmup",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "box": {
+      "name": "box",
+      "default": 7.5,
+      "type": "float",
+      "description": "box loss gain",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "cls": {
+      "name": "cls",
+      "default": 0.5,
+      "type": "float",
+      "description": "classification loss gain",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "dfl": {
+      "name": "dfl",
+      "default": 1.5,
+      "type": "float",
+      "description": "distribution focal loss gain",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "pose": {
+      "name": "pose",
+      "default": 12.0,
+      "type": "float",
+      "description": "pose loss gain (pose tasks)",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "kobj": {
+      "name": "kobj",
+      "default": 1.0,
+      "type": "float",
+      "description": "keypoint objectness loss gain (pose tasks)",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "nbs": {
+      "name": "nbs",
+      "default": 64,
+      "type": "int",
+      "description": "nominal batch size used for loss normalization",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "hsv_h": {
+      "name": "hsv_h",
+      "default": 0.015,
+      "type": "float",
+      "description": "HSV hue augmentation fraction",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "hsv_s": {
+      "name": "hsv_s",
+      "default": 0.7,
+      "type": "float",
+      "description": "HSV saturation augmentation fraction",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "hsv_v": {
+      "name": "hsv_v",
+      "default": 0.4,
+      "type": "float",
+      "description": "HSV value  augmentation fraction",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "degrees": {
+      "name": "degrees",
+      "default": 0.0,
+      "type": "float",
+      "description": "rotation degrees (+/-)",
+      "min": -180.0,
+      "max": 180.0,
+      "choices": null,
+      "required": false
+    },
+    "translate": {
+      "name": "translate",
+      "default": 0.1,
+      "type": "float",
+      "description": "translation fraction (+/-)",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "scale": {
+      "name": "scale",
+      "default": 0.5,
+      "type": "float",
+      "description": "scale gain (+/-)",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "shear": {
+      "name": "shear",
+      "default": 0.0,
+      "type": "float",
+      "description": "shear degrees (+/-)",
+      "min": -180.0,
+      "max": 180.0,
+      "choices": null,
+      "required": false
+    },
+    "perspective": {
+      "name": "perspective",
+      "default": 0.0,
+      "type": "float",
+      "description": "perspective fraction (0\u20130.001 typical)",
+      "min": 0.0,
+      "max": 0.001,
+      "choices": null,
+      "required": false
+    },
+    "flipud": {
+      "name": "flipud",
+      "default": 0.0,
+      "type": "float",
+      "description": "vertical flip probability",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "fliplr": {
+      "name": "fliplr",
+      "default": 0.5,
+      "type": "float",
+      "description": "horizontal flip probability",
+      "min": 0.0,
+      "max": 1.0,
+      "choices": null,
+      "required": false
+    },
+    "bgr": {
+      "name": "bgr",
+      "default": 0.0,
+      "type": "float",
+      "description": "RGB\u2194BGR channel swap probability",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "mosaic": {
+      "name": "mosaic",
+      "default": 1.0,
+      "type": "float",
+      "description": "mosaic augmentation probability",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "mixup": {
+      "name": "mixup",
+      "default": 0.0,
+      "type": "float",
+      "description": "MixUp augmentation probability",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "cutmix": {
+      "name": "cutmix",
+      "default": 0.0,
+      "type": "float",
+      "description": "CutMix augmentation probability",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "copy_paste": {
+      "name": "copy_paste",
+      "default": 0.0,
+      "type": "float",
+      "description": "segmentation copy-paste probability",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "copy_paste_mode": {
+      "name": "copy_paste_mode",
+      "default": "flip",
+      "type": "choice",
+      "description": "copy-paste strategy for segmentation: flip or mixup",
+      "min": null,
+      "max": null,
+      "choices": [
+        "flip",
+        "mixup"
+      ],
+      "required": false
+    },
+    "auto_augment": {
+      "name": "auto_augment",
+      "default": "randaugment",
+      "type": "choice",
+      "description": "classification auto augmentation policy: randaugment, autoaugment, augmix",
+      "min": null,
+      "max": null,
+      "choices": [
+        "randaugment",
+        "autoaugment",
+        "augmix"
+      ],
+      "required": false
+    },
+    "erasing": {
+      "name": "erasing",
+      "default": 0.4,
+      "type": "float",
+      "description": "random erasing probability for classification (0\u20130.9), <1.0",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "cfg": {
+      "name": "cfg",
+      "default": null,
+      "type": "string",
+      "description": "(str, optional) path to a config.yaml that overrides defaults",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    },
+    "tracker": {
+      "name": "tracker",
+      "default": "botsort.yaml",
+      "type": "string",
+      "description": "tracker config file: botsort.yaml or bytetrack.yaml",
+      "min": null,
+      "max": null,
+      "choices": null,
+      "required": false
+    }
+  },
+  "categories": {
+    "training": {
+      "task": {
+        "name": "task",
+        "default": "detect",
+        "type": "choice",
+        "description": "YOLO task, i.e. detect, segment, classify, pose, obb",
+        "min": null,
+        "max": null,
+        "choices": [
+          "detect",
+          "segment",
+          "classify",
+          "pose",
+          "obb"
+        ],
+        "required": false
+      },
+      "mode": {
+        "name": "mode",
+        "default": "train",
+        "type": "choice",
+        "description": "YOLO mode, i.e. train, val, predict, export, track, benchmark",
+        "min": null,
+        "max": null,
+        "choices": [
+          "train",
+          "val",
+          "predict",
+          "export",
+          "track",
+          "benchmark"
+        ],
+        "required": false
+      },
+      "data": {
+        "name": "data",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) path to data file, i.e. coco8.yaml",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "epochs": {
+        "name": "epochs",
+        "default": 100,
+        "type": "int",
+        "description": "number of epochs to train for",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "time": {
+        "name": "time",
+        "default": null,
+        "type": "string",
+        "description": "(float, optional) max hours to train; overrides epochs if set",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "patience": {
+        "name": "patience",
+        "default": 100,
+        "type": "int",
+        "description": "early stop after N epochs without val improvement",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "batch": {
+        "name": "batch",
+        "default": 16,
+        "type": "int",
+        "description": "batch size; use -1 for AutoBatch",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "imgsz": {
+        "name": "imgsz",
+        "default": 640,
+        "type": "int",
+        "description": "train/val use int ; predict/export may use [h,w]",
+        "min": 32,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "save_period": {
+        "name": "save_period",
+        "default": -1,
+        "type": "int",
+        "description": "save checkpoint every N epochs; disabled if < 1",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "pretrained": {
+        "name": "pretrained",
+        "default": true,
+        "type": "string",
+        "description": "use pretrained weights  or load weights from path",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "seed": {
+        "name": "seed",
+        "default": 0,
+        "type": "int",
+        "description": "random seed for reproducibility",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "deterministic": {
+        "name": "deterministic",
+        "default": true,
+        "type": "bool",
+        "description": "enable deterministic ops; reproducible but may be slower",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "single_cls": {
+        "name": "single_cls",
+        "default": false,
+        "type": "bool",
+        "description": "treat all classes as a single class",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "rect": {
+        "name": "rect",
+        "default": false,
+        "type": "bool",
+        "description": "rectangular batches for train; rectangular batching for val when mode='val'",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "cos_lr": {
+        "name": "cos_lr",
+        "default": false,
+        "type": "bool",
+        "description": "cosine learning rate scheduler",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "close_mosaic": {
+        "name": "close_mosaic",
+        "default": 10,
+        "type": "int",
+        "description": "disable mosaic augmentation for final N epochs (0 to keep enabled)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "resume": {
+        "name": "resume",
+        "default": false,
+        "type": "bool",
+        "description": "resume training from last checkpoint in the run dir",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "amp": {
+        "name": "amp",
+        "default": true,
+        "type": "bool",
+        "description": "Automatic Mixed Precision  training; True runs AMP capability check",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "fraction": {
+        "name": "fraction",
+        "default": 1.0,
+        "type": "float",
+        "description": "fraction of training dataset to use (1.0 = all)",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "freeze": {
+        "name": "freeze",
+        "default": null,
+        "type": "int",
+        "description": "(int | list, optional) freeze first N layers  or specific layer indices",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "multi_scale": {
+        "name": "multi_scale",
+        "default": false,
+        "type": "bool",
+        "description": "multiscale training by varying image size",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "compile": {
+        "name": "compile",
+        "default": false,
+        "type": "string",
+        "description": "enable torch.compile() backend='inductor'; True=\"default\", False=off, or \"default|reduce-overhead|max-autotune-no-cudagraphs\"",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "warmup_epochs": {
+        "name": "warmup_epochs",
+        "default": 3.0,
+        "type": "float",
+        "description": "warmup epochs (fractions allowed)",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "optimizer": {
+      "optimizer": {
+        "name": "optimizer",
+        "default": "auto",
+        "type": "choice",
+        "description": "optimizer: SGD, Adam, Adamax, AdamW, NAdam, RAdam, RMSProp, or auto",
+        "min": null,
+        "max": null,
+        "choices": [
+          "SGD",
+          "Adam",
+          "Adamax",
+          "AdamW",
+          "NAdam",
+          "RAdam",
+          "RMSProp",
+          "auto"
+        ],
+        "required": false
+      },
+      "lr0": {
+        "name": "lr0",
+        "default": 0.01,
+        "type": "float",
+        "description": "initial learning rate (SGD=1e-2, Adam/AdamW=1e-3)",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "lrf": {
+        "name": "lrf",
+        "default": 0.01,
+        "type": "float",
+        "description": "final LR fraction; final LR = lr0 * lrf",
+        "min": 0.0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "momentum": {
+        "name": "momentum",
+        "default": 0.937,
+        "type": "float",
+        "description": "SGD momentum or Adam beta1",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "weight_decay": {
+        "name": "weight_decay",
+        "default": 0.0005,
+        "type": "float",
+        "description": "weight decay (L2 regularization)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "warmup_momentum": {
+        "name": "warmup_momentum",
+        "default": 0.8,
+        "type": "float",
+        "description": "initial momentum during warmup",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "warmup_bias_lr": {
+        "name": "warmup_bias_lr",
+        "default": 0.1,
+        "type": "float",
+        "description": "bias learning rate during warmup",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "fliplr": {
+        "name": "fliplr",
+        "default": 0.5,
+        "type": "float",
+        "description": "horizontal flip probability",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      }
+    },
+    "model_architecture": {
+      "model": {
+        "name": "model",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) path to model file, i.e. yolov8n.pt or yolov8n.yaml",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "overlap_mask": {
+        "name": "overlap_mask",
+        "default": true,
+        "type": "bool",
+        "description": "merge instance masks into one mask during training (segment only)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "mask_ratio": {
+        "name": "mask_ratio",
+        "default": 4,
+        "type": "int",
+        "description": "mask downsample ratio (segment only)",
+        "min": 0.0,
+        "max": 1.0,
+        "choices": null,
+        "required": false
+      },
+      "dropout": {
+        "name": "dropout",
+        "default": 0.0,
+        "type": "float",
+        "description": "dropout for classification head (classify only)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "cfg": {
+        "name": "cfg",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) path to a config.yaml that overrides defaults",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "data_augmentation": {
+      "augment": {
+        "name": "augment",
+        "default": false,
+        "type": "bool",
+        "description": "apply test-time augmentation during prediction",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "save_crop": {
+        "name": "save_crop",
+        "default": false,
+        "type": "bool",
+        "description": "save cropped prediction regions to files",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "hsv_h": {
+        "name": "hsv_h",
+        "default": 0.015,
+        "type": "float",
+        "description": "HSV hue augmentation fraction",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "hsv_s": {
+        "name": "hsv_s",
+        "default": 0.7,
+        "type": "float",
+        "description": "HSV saturation augmentation fraction",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "hsv_v": {
+        "name": "hsv_v",
+        "default": 0.4,
+        "type": "float",
+        "description": "HSV value  augmentation fraction",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "degrees": {
+        "name": "degrees",
+        "default": 0.0,
+        "type": "float",
+        "description": "rotation degrees (+/-)",
+        "min": -180.0,
+        "max": 180.0,
+        "choices": null,
+        "required": false
+      },
+      "translate": {
+        "name": "translate",
+        "default": 0.1,
+        "type": "float",
+        "description": "translation fraction (+/-)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "scale": {
+        "name": "scale",
+        "default": 0.5,
+        "type": "float",
+        "description": "scale gain (+/-)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "shear": {
+        "name": "shear",
+        "default": 0.0,
+        "type": "float",
+        "description": "shear degrees (+/-)",
+        "min": -180.0,
+        "max": 180.0,
+        "choices": null,
+        "required": false
+      },
+      "perspective": {
+        "name": "perspective",
+        "default": 0.0,
+        "type": "float",
+        "description": "perspective fraction (0\u20130.001 typical)",
+        "min": 0.0,
+        "max": 0.001,
+        "choices": null,
+        "required": false
+      },
+      "flipud": {
+        "name": "flipud",
+        "default": 0.0,
+        "type": "float",
+        "description": "vertical flip probability",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "bgr": {
+        "name": "bgr",
+        "default": 0.0,
+        "type": "float",
+        "description": "RGB\u2194BGR channel swap probability",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "mosaic": {
+        "name": "mosaic",
+        "default": 1.0,
+        "type": "float",
+        "description": "mosaic augmentation probability",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "mixup": {
+        "name": "mixup",
+        "default": 0.0,
+        "type": "float",
+        "description": "MixUp augmentation probability",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "cutmix": {
+        "name": "cutmix",
+        "default": 0.0,
+        "type": "float",
+        "description": "CutMix augmentation probability",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "copy_paste": {
+        "name": "copy_paste",
+        "default": 0.0,
+        "type": "float",
+        "description": "segmentation copy-paste probability",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "copy_paste_mode": {
+        "name": "copy_paste_mode",
+        "default": "flip",
+        "type": "choice",
+        "description": "copy-paste strategy for segmentation: flip or mixup",
+        "min": null,
+        "max": null,
+        "choices": [
+          "flip",
+          "mixup"
+        ],
+        "required": false
+      },
+      "auto_augment": {
+        "name": "auto_augment",
+        "default": "randaugment",
+        "type": "choice",
+        "description": "classification auto augmentation policy: randaugment, autoaugment, augmix",
+        "min": null,
+        "max": null,
+        "choices": [
+          "randaugment",
+          "autoaugment",
+          "augmix"
+        ],
+        "required": false
+      },
+      "erasing": {
+        "name": "erasing",
+        "default": 0.4,
+        "type": "float",
+        "description": "random erasing probability for classification (0\u20130.9), <1.0",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "loss_functions": {
+      "iou": {
+        "name": "iou",
+        "default": 0.7,
+        "type": "float",
+        "description": "IoU threshold used for NMS",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "show_boxes": {
+        "name": "show_boxes",
+        "default": true,
+        "type": "bool",
+        "description": "draw bounding boxes on images",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "box": {
+        "name": "box",
+        "default": 7.5,
+        "type": "float",
+        "description": "box loss gain",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "cls": {
+        "name": "cls",
+        "default": 0.5,
+        "type": "float",
+        "description": "classification loss gain",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "dfl": {
+        "name": "dfl",
+        "default": 1.5,
+        "type": "float",
+        "description": "distribution focal loss gain",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "pose": {
+        "name": "pose",
+        "default": 12.0,
+        "type": "float",
+        "description": "pose loss gain (pose tasks)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "kobj": {
+        "name": "kobj",
+        "default": 1.0,
+        "type": "float",
+        "description": "keypoint objectness loss gain (pose tasks)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "nbs": {
+        "name": "nbs",
+        "default": 64,
+        "type": "int",
+        "description": "nominal batch size used for loss normalization",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "validation": {
+      "val": {
+        "name": "val",
+        "default": true,
+        "type": "bool",
+        "description": "run validation/testing during training",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "split": {
+        "name": "split",
+        "default": "val",
+        "type": "string",
+        "description": "dataset split to evaluate: 'val', 'test' or 'train'",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "save_json": {
+        "name": "save_json",
+        "default": false,
+        "type": "bool",
+        "description": "save results to COCO JSON for external evaluation",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "conf": {
+        "name": "conf",
+        "default": null,
+        "type": "string",
+        "description": "(float, optional) confidence threshold; defaults: predict=0.25, val=0.001",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "max_det": {
+        "name": "max_det",
+        "default": 300,
+        "type": "int",
+        "description": "maximum number of detections per image",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "plots": {
+        "name": "plots",
+        "default": true,
+        "type": "bool",
+        "description": "save plots and images during train/val",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "save_conf": {
+        "name": "save_conf",
+        "default": false,
+        "type": "bool",
+        "description": "save confidence scores with results",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "show_conf": {
+        "name": "show_conf",
+        "default": true,
+        "type": "bool",
+        "description": "draw confidence values on images, e.g. '0.99'",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "inference": {
+      "source": {
+        "name": "source",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) path/dir/URL/stream for images or videos; e.g. 'ultralytics/assets' or '0' for webcam",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "vid_stride": {
+        "name": "vid_stride",
+        "default": 1,
+        "type": "int",
+        "description": "read every Nth frame for video sources",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "stream_buffer": {
+        "name": "stream_buffer",
+        "default": false,
+        "type": "bool",
+        "description": "True buffers all frames; False keeps the most recent frame for low-latency streams",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "visualize": {
+        "name": "visualize",
+        "default": false,
+        "type": "bool",
+        "description": "visualize model features  or TP/FP/FN confusion",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "agnostic_nms": {
+        "name": "agnostic_nms",
+        "default": false,
+        "type": "bool",
+        "description": "class-agnostic NMS",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "classes": {
+        "name": "classes",
+        "default": null,
+        "type": "string",
+        "description": "(int | list[int], optional) filter by class id, e.g. 0 or [0,2,3]",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "retina_masks": {
+        "name": "retina_masks",
+        "default": false,
+        "type": "bool",
+        "description": "use high-resolution segmentation masks",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "embed": {
+        "name": "embed",
+        "default": null,
+        "type": "string",
+        "description": "(list[int], optional) return feature embeddings from given layer indices",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "tracker": {
+        "name": "tracker",
+        "default": "botsort.yaml",
+        "type": "string",
+        "description": "tracker config file: botsort.yaml or bytetrack.yaml",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "export": {
+      "format": {
+        "name": "format",
+        "default": "torchscript",
+        "type": "choice",
+        "description": "target format, e.g. torchscript|onnx|openvino|engine|coreml|saved_model|pb|tflite|edgetpu|tfjs|paddle|mnn|ncnn|imx|rknn|executorch",
+        "min": null,
+        "max": null,
+        "choices": [
+          "torchscript",
+          "onnx",
+          "openvino",
+          "engine",
+          "coreml",
+          "saved_model",
+          "pb",
+          "tflite",
+          "edgetpu",
+          "tfjs",
+          "paddle",
+          "mnn",
+          "ncnn",
+          "imx",
+          "rknn",
+          "executorch"
+        ],
+        "required": false
+      },
+      "keras": {
+        "name": "keras",
+        "default": false,
+        "type": "bool",
+        "description": "TF SavedModel only (format=saved_model); enable Keras layers during export",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "optimize": {
+        "name": "optimize",
+        "default": false,
+        "type": "bool",
+        "description": "TorchScript only; apply mobile optimizations to the scripted model",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "int8": {
+        "name": "int8",
+        "default": false,
+        "type": "bool",
+        "description": "INT8/PTQ where supported (openvino, tflite, tfjs, engine, imx); needs calibration data/fraction",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "dynamic": {
+        "name": "dynamic",
+        "default": false,
+        "type": "bool",
+        "description": "dynamic shapes for torchscript, onnx, openvino, engine; enable variable image sizes",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "simplify": {
+        "name": "simplify",
+        "default": true,
+        "type": "bool",
+        "description": "ONNX/engine only; run graph simplifier for cleaner ONNX before runtime conversion",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "opset": {
+        "name": "opset",
+        "default": null,
+        "type": "string",
+        "description": "(int, optional) ONNX/engine only; opset version for export; leave unset to use a tested default",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "workspace": {
+        "name": "workspace",
+        "default": null,
+        "type": "string",
+        "description": "(float, optional) engine  only; workspace size in GiB, e.g. 4",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "nms": {
+        "name": "nms",
+        "default": false,
+        "type": "bool",
+        "description": "fuse NMS into exported model when backend supports; if True, conf/iou apply (agnostic_nms except coreml)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "logging": {
+      "project": {
+        "name": "project",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) project name for results root",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "name": {
+        "name": "name",
+        "default": null,
+        "type": "string",
+        "description": "(str, optional) experiment name; results in 'project/name'",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "exist_ok": {
+        "name": "exist_ok",
+        "default": false,
+        "type": "bool",
+        "description": "overwrite existing 'project/name' if True",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "verbose": {
+        "name": "verbose",
+        "default": true,
+        "type": "bool",
+        "description": "print verbose logs during training/val",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "show": {
+        "name": "show",
+        "default": false,
+        "type": "bool",
+        "description": "show images/videos in a window if supported",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "save_frames": {
+        "name": "save_frames",
+        "default": false,
+        "type": "bool",
+        "description": "save individual frames from video predictions",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "save_txt": {
+        "name": "save_txt",
+        "default": false,
+        "type": "bool",
+        "description": "save results as .txt files (xywh format)",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "show_labels": {
+        "name": "show_labels",
+        "default": true,
+        "type": "bool",
+        "description": "draw class labels on images, e.g. 'person'",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "line_width": {
+        "name": "line_width",
+        "default": null,
+        "type": "string",
+        "description": "(int, optional) line width of boxes; auto-scales with image size if not set",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "system": {
+      "cache": {
+        "name": "cache",
+        "default": false,
+        "type": "string",
+        "description": "cache images in RAM (True/'ram') or on 'disk' to speed dataloading; False disables",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "device": {
+        "name": "device",
+        "default": null,
+        "type": "int",
+        "description": "device: 0 or [0,1,2,3] for CUDA, 'cpu'/'mps', or -1/[-1,-1] to auto-select idle GPUs",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "workers": {
+        "name": "workers",
+        "default": 8,
+        "type": "int",
+        "description": "dataloader workers (per RANK if DDP)",
+        "min": 0,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "profile": {
+        "name": "profile",
+        "default": false,
+        "type": "bool",
+        "description": "profile ONNX/TensorRT speeds during training for loggers",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "half": {
+        "name": "half",
+        "default": false,
+        "type": "bool",
+        "description": "use half precision  if supported",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      },
+      "dnn": {
+        "name": "dnn",
+        "default": false,
+        "type": "bool",
+        "description": "use OpenCV DNN for ONNX inference",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    },
+    "other": {
+      "save": {
+        "name": "save",
+        "default": true,
+        "type": "bool",
+        "description": "save train checkpoints and predict results",
+        "min": null,
+        "max": null,
+        "choices": null,
+        "required": false
+      }
+    }
+  }
+}
