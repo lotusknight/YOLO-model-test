@@ -1,0 +1,334 @@
+{
+  "version": "YOLOv5",
+  "mode": "train",
+  "hyperparameter": [
+    {
+      "section": "基础训练配置",
+      "key": "epochs",
+      "label": "训练轮次",
+      "type": "number",
+      "default": 100,
+      "description": "模型训练的总轮数，更多轮次可提高模型精度但增加训练时间",
+      "max": 10000
+    },
+    {
+      "section": "基础训练配置",
+      "key": "patience",
+      "label": "早停轮次",
+      "type": "number",
+      "default": 100,
+      "description": "验证指标无改善时的早停等待轮次，防止过拟合"
+    },
+    {
+      "section": "基础训练配置",
+      "key": "resume",
+      "label": "恢复训练",
+      "type": "choice",
+      "default": false,
+      "description": "从上次中断的检查点恢复训练",
+      "choices": [
+        true,
+        false
+      ]
+    },
+    {
+      "section": "优化器配置",
+      "key": "lr0",
+      "label": "初始学习率",
+      "type": "number",
+      "default": 0.00258,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "优化器的初始学习率，影响模型训练速度和收敛效果"
+    },
+    {
+      "section": "优化器配置",
+      "key": "lrf",
+      "label": "最终学习率系数",
+      "type": "number",
+      "default": 0.17,
+      "min": 0.0,
+      "description": "最终学习率相对于初始学习率的比例系数"
+    },
+    {
+      "section": "优化器配置",
+      "key": "momentum",
+      "label": "动量系数",
+      "type": "number",
+      "default": 0.779,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "SGD优化器的动量系数或Adam优化器的beta1参数"
+    },
+    {
+      "section": "优化器配置",
+      "key": "weight_decay",
+      "label": "权重衰减系数",
+      "type": "number",
+      "default": 0.00058,
+      "description": "L2正则化权重衰减系数，防止模型过拟合"
+    },
+    {
+      "section": "学习率预热策略",
+      "key": "warmup_epochs",
+      "label": "预热训练轮次",
+      "type": "number",
+      "default": 1.33,
+      "min": 0,
+      "description": "学习率预热的训练轮次，在此期间学习率从较小值逐渐增加到初始值"
+    },
+    {
+      "section": "学习率预热策略",
+      "key": "warmup_momentum",
+      "label": "预热动量系数",
+      "type": "number",
+      "default": 0.86,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "预热期间使用的初始动量系数"
+    },
+    {
+      "section": "学习率预热策略",
+      "key": "warmup_bias_lr",
+      "label": "预热偏置学习率",
+      "type": "number",
+      "default": 0.0711,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "预热期间偏置项的学习率"
+    },
+    {
+      "section": "损失函数权重",
+      "key": "box",
+      "label": "边界框损失权重",
+      "type": "number",
+      "default": 0.0539,
+      "description": "边界框回归损失的权重系数"
+    },
+    {
+      "section": "损失函数权重",
+      "key": "cls",
+      "label": "分类损失权重",
+      "type": "number",
+      "default": 0.299,
+      "description": "分类损失的权重系数"
+    },
+    {
+      "section": "损失函数权重",
+      "key": "obj",
+      "label": "目标损失权重",
+      "type": "number",
+      "default": 0.632,
+      "description": "目标置信度损失的权重系数（YOLOv5特有）"
+    },
+    {
+      "section": "损失函数权重",
+      "key": "obj_pw",
+      "label": "目标损失正样本权重",
+      "type": "number",
+      "default": 1.0,
+      "description": "目标损失中正样本的权重（YOLOv5特有）"
+    },
+    {
+      "section": "损失函数权重",
+      "key": "cls_pw",
+      "label": "分类损失正样本权重",
+      "type": "number",
+      "default": 0.825,
+      "description": "分类损失中正样本的权重（YOLOv5特有）"
+    },
+    {
+      "section": "损失函数权重",
+      "key": "label_smoothing",
+      "label": "标签平滑系数",
+      "type": "number",
+      "default": 0.0,
+      "description": "标签平滑系数，防止模型过度自信"
+    },
+    {
+      "section": "损失函数权重",
+      "key": "anchor_t",
+      "label": "锚框匹配阈值",
+      "type": "number",
+      "default": 3.44,
+      "description": "锚框与真实框的宽高比匹配阈值"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "hsv_h",
+      "label": "HSV色调偏移范围",
+      "type": "number",
+      "default": 0.0188,
+      "description": "HSV色彩空间中色调通道的随机偏移范围"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "hsv_s",
+      "label": "HSV饱和度偏移范围",
+      "type": "number",
+      "default": 0.704,
+      "description": "HSV色彩空间中饱和度通道的随机偏移范围"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "hsv_v",
+      "label": "HSV明度偏移范围",
+      "type": "number",
+      "default": 0.36,
+      "description": "HSV色彩空间中明度通道的随机偏移范围"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "degrees",
+      "label": "随机旋转角度范围",
+      "type": "number",
+      "default": 0.0,
+      "min": -180.0,
+      "max": 180.0,
+      "description": "图像随机旋转的角度范围（度）"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "translate",
+      "label": "随机平移比例",
+      "type": "number",
+      "default": 0.0902,
+      "description": "图像随机平移的比例范围"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "scale",
+      "label": "随机缩放比例",
+      "type": "number",
+      "default": 0.491,
+      "description": "图像随机缩放的比例范围"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "shear",
+      "label": "随机剪切角度范围",
+      "type": "number",
+      "default": 0.0,
+      "min": -180.0,
+      "max": 180.0,
+      "description": "图像随机剪切变换的角度范围（度）"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "perspective",
+      "label": "透视变换强度",
+      "type": "number",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 0.001,
+      "description": "透视变换的强度系数"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "flipud",
+      "label": "上下翻转概率",
+      "type": "number",
+      "default": 0.0,
+      "description": "图像上下翻转的概率"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "fliplr",
+      "label": "左右翻转概率",
+      "type": "number",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "图像左右翻转的概率"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "mosaic",
+      "label": "Mosaic数据增强概率",
+      "type": "number",
+      "default": 1.0,
+      "description": "Mosaic数据增强的应用概率，将4张图像拼接为1张以增强模型鲁棒性"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "mixup",
+      "label": "MixUp数据增强概率",
+      "type": "number",
+      "default": 0.0,
+      "description": "MixUp数据增强的应用概率，混合两张图像及其标签"
+    },
+    {
+      "section": "数据增强策略",
+      "key": "copy_paste",
+      "label": "复制粘贴增强概率",
+      "type": "number",
+      "default": 0.0,
+      "description": "实例分割的复制粘贴增强概率"
+    },
+    {
+      "section": "高级训练策略",
+      "key": "freeze",
+      "label": "冻结层数配置",
+      "type": "number",
+      "default": null,
+      "description": "冻结模型前N层或指定层的权重不参与训练"
+    },
+    {
+      "section": "高级训练策略",
+      "key": "multi_scale",
+      "label": "多尺度训练",
+      "type": "choice",
+      "default": false,
+      "description": "启用多尺度训练以提高模型对不同尺寸目标的检测能力",
+      "choices": [
+        true,
+        false
+      ]
+    },
+    {
+      "section": "高级训练策略",
+      "key": "cos_lr",
+      "label": "余弦学习率调度",
+      "type": "choice",
+      "default": false,
+      "description": "使用余弦退火学习率调度策略",
+      "choices": [
+        true,
+        false
+      ]
+    },
+    {
+      "section": "高级训练策略",
+      "key": "anchors",
+      "label": "anchors",
+      "type": "number",
+      "default": 3.2
+    },
+    {
+      "section": "高级训练策略",
+      "key": "noautoanchor",
+      "label": "noautoanchor",
+      "type": "choice",
+      "default": false,
+      "description": "disable AutoAnchor",
+      "choices": [
+        true,
+        false
+      ]
+    },
+    {
+      "section": "高级训练策略",
+      "key": "resume_evolve",
+      "label": "resume_evolve",
+      "type": "text",
+      "default": null,
+      "description": "resume evolve from last generation"
+    }
+  ],
+  "_metadata": {
+    "original_version": "YOLOv5",
+    "cleaned": true,
+    "cleaned_date": "2026-01-07T16:16:26.579789",
+    "fixes_count": 2
+  }
+}

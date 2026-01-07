@@ -1,2 +1,16 @@
+# 核心依赖
 pyyaml>=6.0
+
+# 测试依赖
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# 可选：用于实际训练测试（需要GPU）
+# torch>=2.0.0
+# torchvision>=0.15.0
+# ultralytics>=8.0.0  # YOLOv8/v10
+
+# 开发依赖（可选）
+# pytest>=7.0.0
+# pytest-cov>=4.0.0
 

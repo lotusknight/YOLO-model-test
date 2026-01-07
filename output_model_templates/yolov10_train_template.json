@@ -9,7 +9,8 @@
       "type": "number",
       "default": 100,
       "min": 0,
-      "description": "模型训练的总轮数，更多轮次可提高模型精度但增加训练时间"
+      "description": "模型训练的总轮数，更多轮次可提高模型精度但增加训练时间",
+      "max": 10000
     },
     {
       "section": "基础训练配置",
@@ -33,11 +34,11 @@
       "label": "恢复训练",
       "type": "choice",
       "default": false,
+      "description": "从上次中断的检查点恢复训练",
       "choices": [
         true,
         false
-      ],
-      "description": "从上次中断的检查点恢复训练"
+      ]
     },
     {
       "section": "基础训练配置",
@@ -67,11 +68,13 @@
       "label": "初始学习率",
       "type": "choice",
       "default": 0.01,
+      "description": "优化器的初始学习率，影响模型训练速度和收敛效果",
+      "min": 0.0,
+      "max": 1.0,
       "choices": [
         "SGD=1E-2",
         "Adam=1E-3)"
-      ],
-      "description": "优化器的初始学习率，影响模型训练速度和收敛效果"
+      ]
     },
     {
       "section": "优化器配置",
@@ -329,11 +332,11 @@
       "label": "多尺度训练",
       "type": "choice",
       "default": false,
+      "description": "启用多尺度训练以提高模型对不同尺寸目标的检测能力",
       "choices": [
         true,
         false
-      ],
-      "description": "启用多尺度训练以提高模型对不同尺寸目标的检测能力"
+      ]
     },
     {
       "section": "高级训练策略",
@@ -341,11 +344,11 @@
       "label": "余弦学习率调度",
       "type": "choice",
       "default": false,
+      "description": "使用余弦退火学习率调度策略",
       "choices": [
         true,
         false
-      ],
-      "description": "使用余弦退火学习率调度策略"
+      ]
     },
     {
       "section": "高级训练策略",

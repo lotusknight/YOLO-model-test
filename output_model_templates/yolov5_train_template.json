@@ -8,7 +8,8 @@
       "label": "训练轮次",
       "type": "number",
       "default": 100,
-      "description": "模型训练的总轮数，更多轮次可提高模型精度但增加训练时间"
+      "description": "模型训练的总轮数，更多轮次可提高模型精度但增加训练时间",
+      "max": 10000
     },
     {
       "section": "基础训练配置",
@@ -149,14 +150,6 @@
       "description": "锚框与真实框的宽高比匹配阈值"
     },
     {
-      "section": "损失函数权重",
-      "key": "anchor_t",
-      "label": "锚框匹配阈值",
-      "type": "number",
-      "default": 3.44,
-      "description": "锚框与真实框的宽高比匹配阈值"
-    },
-    {
       "section": "数据增强策略",
       "key": "hsv_h",
       "label": "HSV色调偏移范围",
@@ -282,11 +275,11 @@
       "label": "多尺度训练",
       "type": "choice",
       "default": false,
+      "description": "启用多尺度训练以提高模型对不同尺寸目标的检测能力",
       "choices": [
         true,
         false
-      ],
-      "description": "启用多尺度训练以提高模型对不同尺寸目标的检测能力"
+      ]
     },
     {
       "section": "高级训练策略",
@@ -294,11 +287,11 @@
       "label": "余弦学习率调度",
       "type": "choice",
       "default": false,
+      "description": "使用余弦退火学习率调度策略",
       "choices": [
         true,
         false
-      ],
-      "description": "使用余弦退火学习率调度策略"
+      ]
     },
     {
       "section": "高级训练策略",
@@ -313,11 +306,11 @@
       "label": "noautoanchor",
       "type": "choice",
       "default": false,
+      "description": "disable AutoAnchor",
       "choices": [
         true,
         false
-      ],
-      "description": "disable AutoAnchor"
+      ]
     },
     {
       "section": "高级训练策略",

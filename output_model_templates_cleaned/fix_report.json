@@ -1,0 +1,116 @@
+{
+  "total_fixes": 8,
+  "by_version": {
+    "yolov5": 2,
+    "yolov8": 2,
+    "yolov10": 4
+  },
+  "by_issue_type": {
+    "type_mismatch": [
+      "yolov5.resume",
+      "yolov8.pretrained",
+      "yolov8.compile",
+      "yolov10.pretrained"
+    ],
+    "special_string_value": [
+      "yolov5.freeze"
+    ],
+    "string_boolean_choices": [
+      "yolov10.amp"
+    ],
+    "descriptive_choices": [
+      "yolov10.lr0"
+    ],
+    "string_none": [
+      "yolov10.freeze"
+    ]
+  },
+  "details": [
+    {
+      "version": "yolov5",
+      "key": "resume",
+      "issue": "type_mismatch",
+      "original_type": "text",
+      "fixed_type": "choice",
+      "added_choices": [
+        true,
+        false
+      ]
+    },
+    {
+      "version": "yolov5",
+      "key": "freeze",
+      "issue": "special_string_value",
+      "original_default": "[0]",
+      "fixed_default": null
+    },
+    {
+      "version": "yolov8",
+      "key": "pretrained",
+      "issue": "type_mismatch",
+      "original_type": "text",
+      "fixed_type": "choice",
+      "added_choices": [
+        true,
+        false
+      ]
+    },
+    {
+      "version": "yolov8",
+      "key": "compile",
+      "issue": "type_mismatch",
+      "original_type": "text",
+      "fixed_type": "choice",
+      "added_choices": [
+        true,
+        false
+      ]
+    },
+    {
+      "version": "yolov10",
+      "key": "pretrained",
+      "issue": "type_mismatch",
+      "original_type": "text",
+      "fixed_type": "choice",
+      "added_choices": [
+        true,
+        false
+      ]
+    },
+    {
+      "version": "yolov10",
+      "key": "amp",
+      "issue": "string_boolean_choices",
+      "original_choices": [
+        "True",
+        "False"
+      ],
+      "fixed_choices": [
+        true,
+        false
+      ]
+    },
+    {
+      "version": "yolov10",
+      "key": "lr0",
+      "issue": "descriptive_choices",
+      "original_type": "choice",
+      "original_choices": [
+        "SGD=1E-2",
+        "Adam=1E-3)"
+      ],
+      "fixed_type": "number",
+      "added_constraints": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "version": "yolov10",
+      "key": "freeze",
+      "issue": "string_none",
+      "original_default": "None",
+      "fixed_default": null
+    }
+  ]
+}
